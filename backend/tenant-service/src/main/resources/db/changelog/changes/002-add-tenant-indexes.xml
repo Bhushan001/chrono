@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Add indexes for performance -->
+    <changeSet id="002" author="chrono-team">
+        
+        <!-- Index on tenant_id for multi-tenancy support -->
+        <createIndex indexName="idx_tenants_tenant_id" tableName="tenants" schemaName="tenant_service">
+            <column name="tenant_id"/>
+        </createIndex>
+
+        <!-- Index on domain for unique lookups -->
+        <createIndex indexName="idx_tenants_domain" tableName="tenants" schemaName="tenant_service">
+            <column name="domain"/>
+        </createIndex>
+
+        <!-- Index on name for searches -->
+        <createIndex indexName="idx_tenants_name" tableName="tenants" schemaName="tenant_service">
+            <column name="name"/>
+        </createIndex>
+
+        <!-- Index on status for filtering -->
+        <createIndex indexName="idx_tenants_status" tableName="tenants" schemaName="tenant_service">
+            <column name="status"/>
+        </createIndex>
+
+        <!-- Index on deleted for soft delete queries -->
+        <createIndex indexName="idx_tenants_deleted" tableName="tenants" schemaName="tenant_service">
+            <column name="deleted"/>
+        </createIndex>
+
+        <!-- Index on contact_email for lookups -->
+        <createIndex indexName="idx_tenants_contact_email" tableName="tenants" schemaName="tenant_service">
+            <column name="contact_email"/>
+        </createIndex>
+
+        <!-- Index on country for geographic queries -->
+        <createIndex indexName="idx_tenants_country" tableName="tenants" schemaName="tenant_service">
+            <column name="country"/>
+        </createIndex>
+
+        <!-- Index on timezone for timezone-based queries -->
+        <createIndex indexName="idx_tenants_timezone" tableName="tenants" schemaName="tenant_service">
+            <column name="timezone"/>
+        </createIndex>
+
+        <!-- Composite index for active tenants -->
+        <createIndex indexName="idx_tenants_active" tableName="tenants" schemaName="tenant_service">
+            <column name="status"/>
+            <column name="deleted"/>
+        </createIndex>
+
+        <!-- Index on created_at for chronological queries -->
+        <createIndex indexName="idx_tenants_created_at" tableName="tenants" schemaName="tenant_service">
+            <column name="created_at"/>
+        </createIndex>
+
+        <rollback>
+            <dropIndex indexName="idx_tenants_tenant_id" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_domain" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_name" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_status" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_deleted" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_contact_email" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_country" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_timezone" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_active" tableName="tenants" schemaName="tenant_service"/>
+            <dropIndex indexName="idx_tenants_created_at" tableName="tenants" schemaName="tenant_service"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

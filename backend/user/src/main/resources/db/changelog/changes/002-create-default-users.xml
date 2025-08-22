@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-default-users" author="chrono">
+        <comment>Create default demo users for testing and development</comment>
+
+        <!-- Insert default platform admin user -->
+        <insert tableName="users" schemaName="user_service">
+            <column name="tenant_id" value="default"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+            <column name="updated_by" value="system"/>
+            <column name="deleted" valueBoolean="false"/>
+            <column name="username" value="admin"/>
+            <column name="email" value="admin@chrono.com"/>
+            <column name="password" value="$2a$10$X6Z7V5xY2wN4kL8qP9mR2e8H5fT9Bv1QwR3sK7dX2wN4kL8qP9mR2e"/>
+            <column name="first_name" value="Platform"/>
+            <column name="last_name" value="Administrator"/>
+            <column name="role" value="PLATFORM_ADMIN"/>
+            <column name="is_enabled" valueBoolean="true"/>
+            <column name="is_account_non_expired" valueBoolean="true"/>
+            <column name="is_account_non_locked" valueBoolean="true"/>
+            <column name="is_credentials_non_expired" valueBoolean="true"/>
+            <column name="failed_login_attempts" valueNumeric="0"/>
+            <column name="email_verified" valueBoolean="true"/>
+            <column name="phone_verified" valueBoolean="false"/>
+        </insert>
+
+        <!-- Insert default tenant admin user -->
+        <insert tableName="users" schemaName="user_service">
+            <column name="tenant_id" value="default"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+            <column name="updated_by" value="system"/>
+            <column name="deleted" valueBoolean="false"/>
+            <column name="username" value="tenant_admin"/>
+            <column name="email" value="tenant.admin@chrono.com"/>
+            <column name="password" value="$2a$10$X6Z7V5xY2wN4kL8qP9mR2e8H5fT9Bv1QwR3sK7dX2wN4kL8qP9mR2e"/>
+            <column name="first_name" value="Tenant"/>
+            <column name="last_name" value="Administrator"/>
+            <column name="role" value="TENANT_ADMIN"/>
+            <column name="is_enabled" valueBoolean="true"/>
+            <column name="is_account_non_expired" valueBoolean="true"/>
+            <column name="is_account_non_locked" valueBoolean="true"/>
+            <column name="is_credentials_non_expired" valueBoolean="true"/>
+            <column name="failed_login_attempts" valueNumeric="0"/>
+            <column name="email_verified" valueBoolean="true"/>
+            <column name="phone_verified" valueBoolean="false"/>
+        </insert>
+
+        <!-- Insert default regular user -->
+        <insert tableName="users" schemaName="user_service">
+            <column name="tenant_id" value="default"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+            <column name="updated_by" value="system"/>
+            <column name="deleted" valueBoolean="false"/>
+            <column name="username" value="user"/>
+            <column name="email" value="user@chrono.com"/>
+            <column name="password" value="$2a$10$X6Z7V5xY2wN4kL8qP9mR2e8H5fT9Bv1QwR3sK7dX2wN4kL8qP9mR2e"/>
+            <column name="first_name" value="Regular"/>
+            <column name="last_name" value="User"/>
+            <column name="role" value="TENANT_USER"/>
+            <column name="is_enabled" valueBoolean="true"/>
+            <column name="is_account_non_expired" valueBoolean="true"/>
+            <column name="is_account_non_locked" valueBoolean="true"/>
+            <column name="is_credentials_non_expired" valueBoolean="true"/>
+            <column name="failed_login_attempts" valueNumeric="0"/>
+            <column name="email_verified" valueBoolean="true"/>
+            <column name="phone_verified" valueBoolean="false"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
+

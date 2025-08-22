@@ -1,0 +1,57 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: service-registry-dev
+  
+  # Development-specific security (more relaxed)
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+  
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+    renewal-percent-threshold: 0.49
+    response-cache-auto-expiration-in-seconds: 10
+    response-cache-update-interval-ms: 5000
+    use-read-only-response-cache: false
+
+# Enhanced logging for development
+logging:
+  level:
+    com.chrono: DEBUG
+    org.springframework.cloud.netflix.eureka: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    netflix.discovery: INFO
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    configprops:
+      show-values: always

@@ -1,0 +1,64 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: service-registry
+  
+  # Security configuration
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN
+  
+  # Logging
+  output:
+    ansi:
+      enabled: always
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+    renewal-percent-threshold: 0.85
+    response-cache-auto-expiration-in-seconds: 30
+    response-cache-update-interval-ms: 30000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+logging:
+  level:
+    com.chrono: DEBUG
+    org.springframework.cloud.netflix.eureka: INFO
+    com.netflix.eureka: OFF
+    com.netflix.discovery: OFF
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"
+
+info:
+  app:
+    name: Chrono Service Registry
+    description: Service Discovery for Chrono Microservices
+    version: 1.0.0
+    contact: dev-team@chrono.com

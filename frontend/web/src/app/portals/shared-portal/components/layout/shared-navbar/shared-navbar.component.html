@@ -1,0 +1,89 @@
+<nav class="shared-navbar">
+  <div class="nav-container">
+    <!-- Brand -->
+    <div class="nav-brand">
+      <div class="brand-logo" (click)="navigateToLanding()">
+        <app-chrono-logo></app-chrono-logo>
+        <h2>Chrono</h2>
+      </div>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <div class="nav-links" [class.mobile-open]="isMenuOpen">
+      <div class="nav-item">
+        <button (click)="navigateToLanding()" class="nav-link">Home</button>
+      </div>
+      
+      <div class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle">
+          Features
+          <span class="dropdown-arrow">▼</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="#data-mapping" class="dropdown-item">
+            <span class="dropdown-icon">🗺️</span>
+            Data Mapping
+          </a>
+          <a href="#etl-processing" class="dropdown-item">
+            <span class="dropdown-icon">⚙️</span>
+            ETL Processing
+          </a>
+          <a href="#workflow-orchestration" class="dropdown-item">
+            <span class="dropdown-icon">🔄</span>
+            Workflow Orchestration
+          </a>
+          <a href="#analytics" class="dropdown-item">
+            <span class="dropdown-icon">📊</span>
+            Analytics
+          </a>
+        </div>
+      </div>
+      
+      <div class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle">
+          Solutions
+          <span class="dropdown-arrow">▼</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="#enterprise" class="dropdown-item">
+            <span class="dropdown-icon">🏢</span>
+            Enterprise
+          </a>
+          <a href="#startup" class="dropdown-item">
+            <span class="dropdown-icon">🚀</span>
+            Startups
+          </a>
+          <a href="#consulting" class="dropdown-item">
+            <span class="dropdown-icon">💼</span>
+            Consulting
+          </a>
+        </div>
+      </div>
+      
+      <div class="nav-item">
+        <button class="nav-link">Pricing</button>
+      </div>
+      
+      <div class="nav-item">
+        <button class="nav-link">Documentation</button>
+      </div>
+    </div>
+    
+    <!-- Auth Buttons -->
+    <div class="nav-auth">
+      <button (click)="navigateToLogin()" class="auth-btn auth-btn-secondary">
+        Sign In
+      </button>
+      <button (click)="navigateToSignup()" class="auth-btn auth-btn-primary">
+        Get Started
+      </button>
+    </div>
+    
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

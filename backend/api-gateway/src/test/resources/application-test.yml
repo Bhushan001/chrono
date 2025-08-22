@@ -1,0 +1,38 @@
+server:
+  port: 0  # Random port for testing
+
+spring:
+  application:
+    name: api-gateway-test
+  main:
+    web-application-type: reactive
+  cloud:
+    discovery:
+      enabled: false
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+  redis:
+    host: localhost
+    port: 6379
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+jwt:
+  secret: test-jwt-secret-key-for-testing-purposes-only
+  expiration: 3600000
+
+logging:
+  level:
+    com.chrono.apigateway: DEBUG
+    org.springframework.cloud.gateway: WARN
+    org.springframework.security: WARN

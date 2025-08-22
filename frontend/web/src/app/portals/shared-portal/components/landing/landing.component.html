@@ -1,0 +1,371 @@
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-background">
+      <div class="hero-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="hero-grid"></div>
+      <app-background-svgs></app-background-svgs>
+    </div>
+    
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Transform Your Data with
+          <span class="gradient-text">Chrono</span>
+        </h1>
+        <p class="hero-subtitle">
+          The next-generation data integration platform that empowers teams to build, 
+          deploy, and manage data pipelines at scale. From simple ETL to complex 
+          real-time streaming, Chrono delivers enterprise-grade performance.
+        </p>
+        
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">10x</span>
+            <span class="stat-label">Faster Processing</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">99.9%</span>
+            <span class="stat-label">Uptime</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">Active Pipelines</span>
+          </div>
+        </div>
+        
+        <div class="hero-actions">
+          <button (click)="onSignUp()" class="btn btn-primary">
+            <span class="btn-icon">🚀</span>
+            Get Started Free
+          </button>
+          <button (click)="onSignIn()" class="btn btn-secondary">
+            <span class="btn-icon">→</span>
+            Sign In
+          </button>
+        </div>
+        
+        <div class="hero-trust">
+          <p class="trust-text">Trusted by data teams at</p>
+          <div class="trust-logos">
+            <div class="logo-placeholder">Company A</div>
+            <div class="logo-placeholder">Company B</div>
+            <div class="logo-placeholder">Company C</div>
+            <div class="logo-placeholder">Company D</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="dashboard-preview">
+          <div class="dashboard-header">
+            <div class="header-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="dashboard-content">
+            <div class="chart-row">
+              <div class="chart chart-1"></div>
+              <div class="chart chart-2"></div>
+            </div>
+            <div class="data-table">
+              <div class="table-row header">
+                <div class="cell">Pipeline</div>
+                <div class="cell">Status</div>
+                <div class="cell">Last Run</div>
+              </div>
+              <div class="table-row">
+                <div class="cell">ETL-001</div>
+                <div class="cell status-success">✅ Running</div>
+                <div class="cell">2 min ago</div>
+              </div>
+              <div class="table-row">
+                <div class="cell">ETL-002</div>
+                <div class="cell status-warning">⚠️ Pending</div>
+                <div class="cell">5 min ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Powerful Features for Modern Data Teams</h2>
+        <p class="section-subtitle">
+          Everything you need to build, deploy, and scale your data infrastructure
+        </p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card" id="data-mapping">
+          <div class="feature-icon">
+            <span>🗺️</span>
+          </div>
+          <h3>Visual Data Mapping</h3>
+          <p>Drag-and-drop interface for intuitive data transformation and mapping. No coding required.</p>
+          <ul class="feature-list">
+            <li>Schema validation</li>
+            <li>Real-time preview</li>
+            <li>Version control</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card" id="etl-processing">
+          <div class="feature-icon">
+            <span>⚙️</span>
+          </div>
+          <h3>Advanced ETL Processing</h3>
+          <p>Extract, Transform, Load with enterprise-grade performance and reliability.</p>
+          <ul class="feature-list">
+            <li>Parallel processing</li>
+            <li>Error handling</li>
+            <li>Data quality checks</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card" id="workflow-orchestration">
+          <div class="feature-icon">
+            <span>🔄</span>
+          </div>
+          <h3>Workflow Orchestration</h3>
+          <p>Design complex workflows with dependencies, scheduling, and monitoring.</p>
+          <ul class="feature-list">
+            <li>DAG-based workflows</li>
+            <li>Conditional logic</li>
+            <li>Retry mechanisms</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span>📊</span>
+          </div>
+          <h3>Real-time Analytics</h3>
+          <p>Monitor your data pipelines with comprehensive dashboards and alerts.</p>
+          <ul class="feature-list">
+            <li>Live metrics</li>
+            <li>Custom dashboards</li>
+            <li>Alert system</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span>🔒</span>
+          </div>
+          <h3>Enterprise Security</h3>
+          <p>Bank-level security with encryption, access controls, and compliance.</p>
+          <ul class="feature-list">
+            <li>End-to-end encryption</li>
+            <li>Role-based access</li>
+            <li>Audit trails</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span>☁️</span>
+          </div>
+          <h3>Cloud Native</h3>
+          <p>Deploy anywhere with Kubernetes support and multi-cloud compatibility.</p>
+          <ul class="feature-list">
+            <li>Kubernetes ready</li>
+            <li>Auto-scaling</li>
+            <li>Multi-region</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">How Chrono Works</h2>
+        <p class="section-subtitle">Get started in minutes, not months</p>
+      </div>
+      
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Connect Your Data Sources</h3>
+            <p>Connect to databases, APIs, files, and streaming sources with our extensive connector library.</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Design Your Pipeline</h3>
+            <p>Use our visual builder or code to create data transformations and workflows.</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Deploy & Monitor</h3>
+            <p>Deploy with one click and monitor performance with real-time dashboards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Simple, Transparent Pricing</h2>
+        <p class="section-subtitle">Choose the plan that fits your needs</p>
+      </div>
+      
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Starter</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">29</span>
+              <span class="period">/month</span>
+            </div>
+            <p>Perfect for small teams and startups</p>
+          </div>
+          <ul class="pricing-features">
+            <li>✓ Up to 5 data pipelines</li>
+            <li>✓ 100GB data processing</li>
+            <li>✓ Basic connectors</li>
+            <li>✓ Email support</li>
+            <li>✓ Community forum</li>
+          </ul>
+          <button class="btn btn-outline">Start Free Trial</button>
+        </div>
+        
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-header">
+            <h3>Professional</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">99</span>
+              <span class="period">/month</span>
+            </div>
+            <p>For growing businesses</p>
+          </div>
+          <ul class="pricing-features">
+            <li>✓ Up to 25 data pipelines</li>
+            <li>✓ 1TB data processing</li>
+            <li>✓ All connectors</li>
+            <li>✓ Priority support</li>
+            <li>✓ Advanced analytics</li>
+            <li>✓ Custom schedules</li>
+          </ul>
+          <button class="btn btn-primary">Start Free Trial</button>
+        </div>
+        
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Enterprise</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">299</span>
+              <span class="period">/month</span>
+            </div>
+            <p>For large organizations</p>
+          </div>
+          <ul class="pricing-features">
+            <li>✓ Unlimited pipelines</li>
+            <li>✓ Unlimited data</li>
+            <li>✓ Custom connectors</li>
+            <li>✓ 24/7 support</li>
+            <li>✓ SLA guarantee</li>
+            <li>✓ On-premise option</li>
+          </ul>
+          <button class="btn btn-outline">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Join thousands of satisfied data teams</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"Chrono transformed our data operations. We reduced pipeline development time by 80% and improved reliability significantly."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div class="author-info">
+              <h4>Sarah Johnson</h4>
+              <p>Data Engineer, TechCorp</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"The visual interface is intuitive and powerful. Our team can now focus on insights rather than infrastructure."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div class="author-info">
+              <h4>Mike Chen</h4>
+              <p>CTO, DataFlow Inc</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"Enterprise-grade features with startup simplicity. Chrono scales with our business needs perfectly."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div class="author-info">
+              <h4>Emily Rodriguez</h4>
+              <p>VP Engineering, ScaleUp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Transform Your Data?</h2>
+        <p>Join thousands of teams using Chrono to build better data pipelines</p>
+        <div class="cta-actions">
+          <button (click)="onSignUp()" class="btn btn-primary btn-large">
+            Start Your Free Trial
+          </button>
+          <button class="btn btn-secondary btn-large">
+            Schedule a Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
