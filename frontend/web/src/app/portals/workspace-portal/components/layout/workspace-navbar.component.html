@@ -1,0 +1,124 @@
+<div class="workspace-navbar">
+  <div class="navbar-content">
+    <!-- Left Section -->
+    <div class="navbar-left">
+      <!-- Sidebar Toggle -->
+      <button 
+        class="sidebar-toggle"
+        (click)="onToggleSidebar()"
+        aria-label="Toggle sidebar">
+        <i class="fas fa-bars text-gray-600 hover:text-gray-900"></i>
+      </button>
+
+      <!-- Page Title -->
+      <div class="page-title">
+        <h1 class="text-lg font-semibold text-gray-900">Workspace Dashboard</h1>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="navbar-right">
+      <!-- Search -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input 
+            type="text" 
+            placeholder="Search..."
+            class="search-input">
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="notification-container">
+        <button 
+          class="notification-button"
+          (click)="onToggleNotifications()"
+          [class.active]="showNotifications"
+          aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">1</span>
+        </button>
+
+        <!-- Notification Dropdown -->
+        <div 
+          class="notification-dropdown"
+          [class.show]="showNotifications">
+          <div class="dropdown-header">
+            <h3 class="text-sm font-medium text-gray-900">Notifications</h3>
+            <button class="mark-all-read">Mark all as read</button>
+          </div>
+          <div class="dropdown-content">
+            <div class="notification-item">
+              <div class="notification-icon">
+                <i class="fas fa-chart-line text-purple-500"></i>
+              </div>
+              <div class="notification-content">
+                <p class="notification-title">Data processing completed</p>
+                <p class="notification-time">10 minutes ago</p>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-footer">
+            <a href="#" class="view-all-link">View all notifications</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Menu -->
+      <div class="user-menu-container">
+        <button 
+          class="user-menu-button"
+          (click)="onToggleUserMenu()"
+          [class.active]="showUserMenu">
+          <div class="user-avatar">
+            <span class="avatar-text">{{ getUserInitials() }}</span>
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ getUserDisplayName() }}</span>
+            <span class="user-role">{{ getUserRoleDisplay() }}</span>
+          </div>
+          <i class="fas fa-chevron-down user-menu-arrow"></i>
+        </button>
+
+        <!-- User Dropdown -->
+        <div 
+          class="user-dropdown"
+          [class.show]="showUserMenu">
+          <div class="dropdown-header">
+            <div class="user-profile">
+              <div class="profile-avatar">
+                <span class="avatar-text">{{ getUserInitials() }}</span>
+              </div>
+              <div class="profile-info">
+                <p class="profile-name">{{ getUserDisplayName() }}</p>
+                <p class="profile-email">{{ user?.email }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-content">
+            <a href="#" class="dropdown-item">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="fas fa-cog"></i>
+              <span>Settings</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="fas fa-question-circle"></i>
+              <span>Help & Support</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button 
+              class="dropdown-item logout-item"
+              (click)="onLogout()">
+              <i class="fas fa-sign-out-alt"></i>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

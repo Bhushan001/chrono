@@ -1,0 +1,133 @@
+// Hub System Settings Styles
+.hub-system-settings {
+  min-height: calc(100vh - 8rem);
+}
+
+// Settings tabs
+.settings-tabs {
+  .tab-button {
+    @apply border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm;
+    
+    &.active {
+      @apply border-blue-500 text-blue-600;
+    }
+    
+    i {
+      @apply mr-2;
+    }
+  }
+}
+
+// Settings sections
+.settings-section {
+  .setting-item {
+    @apply space-y-2;
+    
+    label {
+      @apply block text-sm font-medium text-gray-700;
+    }
+    
+    input, textarea, select {
+      @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    }
+    
+    textarea {
+      @apply resize-none;
+    }
+  }
+}
+
+// Toggle switches
+.toggle-switch {
+  @apply relative inline-flex h-6 w-11 items-center rounded-full;
+  
+  &.enabled {
+    @apply bg-blue-600;
+    
+    .toggle-thumb {
+      @apply translate-x-6;
+    }
+  }
+  
+  &.disabled {
+    @apply bg-gray-200;
+    
+    .toggle-thumb {
+      @apply translate-x-0;
+    }
+  }
+  
+  .toggle-thumb {
+    @apply inline-block h-4 w-4 transform rounded-full bg-white transition;
+  }
+}
+
+// Action buttons
+.action-button {
+  @apply px-4 py-2 rounded-lg font-medium;
+  
+  &.primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+  
+  &.secondary {
+    @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+  }
+  
+  &.danger {
+    @apply bg-red-100 text-red-700 hover:bg-red-200;
+  }
+}
+
+// Form elements
+.form-input {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.form-select {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.form-textarea {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none;
+}
+
+// Save section
+.save-section {
+  @apply mt-8 flex justify-end;
+  
+  .save-button {
+    @apply bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700;
+    
+    i {
+      @apply mr-2;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .settings-content {
+    @apply grid-cols-1;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-tabs {
+    nav {
+      @apply flex-col space-y-2 space-x-0;
+    }
+    
+    .tab-button {
+      @apply border-b-0 border-l-2 py-2 px-4;
+      
+      &.active {
+        @apply border-l-blue-500 border-b-0;
+      }
+    }
+  }
+  
+  .save-section {
+    @apply justify-center;
+  }
+}

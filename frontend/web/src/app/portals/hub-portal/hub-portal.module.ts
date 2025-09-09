@@ -1,25 +1,27 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Routes } from '@angular/router';
-import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SharedModule } from '../../shared/shared.module';
+import { HubPortalRoutingModule } from './hub-portal-routing.module';
 
-// Placeholder component
-@Component({ 
-  selector: 'app-hub-portal', 
-  template: '<h1>Hub Portal - Coming Soon</h1>',
-  standalone: false
-})
-class HubPortalComponent {}
-
-const routes: Routes = [
-  { path: '', component: HubPortalComponent }
-];
+// Layout components (standalone)
+import { HubLayoutComponent } from './components/layout/hub-layout.component';
+import { HubSidebarComponent } from './components/layout/hub-sidebar.component';
+import { HubNavbarComponent } from './components/layout/hub-navbar.component';
 
 @NgModule({
-  declarations: [HubPortalComponent],
+  declarations: [
+    // No declarations needed for standalone components
+  ],
   imports: [
     CommonModule,
-    RouterModule.forChild(routes)
+    FormsModule,
+    SharedModule,
+    HubPortalRoutingModule,
+    // Import standalone components
+    HubLayoutComponent,
+    HubSidebarComponent,
+    HubNavbarComponent
   ]
 })
 export class HubPortalModule { }

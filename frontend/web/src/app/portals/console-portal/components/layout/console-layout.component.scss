@@ -1,0 +1,57 @@
+.console-layout {
+  // Console-specific layout styles
+  .sidebar {
+    @apply bg-white border-r border-gray-200;
+    
+    // Console branding
+    .logo-section {
+      @apply bg-gradient-to-r from-green-600 to-green-700;
+    }
+  }
+
+  .navbar {
+    @apply bg-white border-b border-gray-200;
+    
+    // Console navbar specific styles
+    .navbar-brand {
+      @apply text-green-600 font-bold;
+    }
+  }
+
+  .breadcrumbs {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+
+  .main-content {
+    @apply bg-gray-50;
+  }
+}
+
+// Console-specific color scheme
+:host {
+  --console-primary: #059669;
+  --console-primary-dark: #047857;
+  --console-secondary: #64748b;
+  --console-accent: #10b981;
+}
+
+// Dark mode support for console
+@media (prefers-color-scheme: dark) {
+  .console-layout {
+    .sidebar {
+      @apply bg-gray-800 border-gray-700;
+    }
+
+    .navbar {
+      @apply bg-gray-800 border-gray-700;
+    }
+
+    .breadcrumbs {
+      @apply bg-gray-900 border-gray-700;
+    }
+
+    .main-content {
+      @apply bg-gray-900;
+    }
+  }
+}

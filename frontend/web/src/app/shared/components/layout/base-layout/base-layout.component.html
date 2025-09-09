@@ -1,0 +1,41 @@
+<div [class]="getLayoutClasses()">
+  <!-- Sidebar -->
+  <aside 
+    *ngIf="showSidebar && !shouldHideSidebar()"
+    class="sidebar"
+    [class.collapsed]="layoutState.sidebarCollapsed"
+    [class.overlay]="shouldOverlaySidebar()"
+    [style.width]="getSidebarWidth()">
+    <ng-content select="[slot=sidebar]"></ng-content>
+  </aside>
+
+  <!-- Sidebar Overlay (for mobile) -->
+  <div 
+    *ngIf="showSidebar && shouldOverlaySidebar() && !layoutState.sidebarCollapsed"
+    class="sidebar-overlay"
+    (click)="onToggleSidebar()">
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-wrapper">
+    <!-- Navbar -->
+    <header *ngIf="showNavbar" class="navbar">
+      <ng-content select="[slot=navbar]"></ng-content>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <nav *ngIf="showBreadcrumbs && layoutState.breadcrumbs.length > 0" class="breadcrumbs">
+      <ng-content select="[slot=breadcrumbs]"></ng-content>
+    </nav>
+
+    <!-- Main Content -->
+    <main [class]="getMainContentClasses()">
+      <ng-content select="[slot=main]"></ng-content>
+    </main>
+
+    <!-- Footer -->
+    <footer *ngIf="showFooter" class="footer">
+      <ng-content select="[slot=footer]"></ng-content>
+    </footer>
+  </div>
+</div>

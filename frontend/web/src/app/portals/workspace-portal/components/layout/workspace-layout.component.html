@@ -1,0 +1,63 @@
+<app-base-layout
+  [showSidebar]="true"
+  [showNavbar]="true"
+  [showBreadcrumbs]="true"
+  [showFooter]="false"
+  [sidebarCollapsed]="sidebarCollapsed"
+  customClass="workspace-layout">
+  
+  <!-- Sidebar Content -->
+  <div slot="sidebar">
+    <app-workspace-sidebar
+      [collapsed]="sidebarCollapsed"
+      [isMobile]="isMobile"
+      (toggleCollapse)="onToggleSidebar()">
+    </app-workspace-sidebar>
+  </div>
+
+  <!-- Navbar Content -->
+  <div slot="navbar">
+    <app-workspace-navbar
+      [user]="currentUser"
+      [sidebarCollapsed]="sidebarCollapsed"
+      (toggleSidebar)="onToggleSidebar()"
+      (logout)="onLogout()">
+    </app-workspace-navbar>
+  </div>
+
+  <!-- Breadcrumbs Content -->
+  <div slot="breadcrumbs">
+    <nav class="flex" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2">
+        <li *ngFor="let breadcrumb of breadcrumbs; let last = last" class="flex items-center">
+          <ng-container *ngIf="!last">
+            <a 
+              *ngIf="breadcrumb.route" 
+              [routerLink]="breadcrumb.route"
+              class="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+              <i *ngIf="breadcrumb.icon" [class]="breadcrumb.icon + ' mr-1'"></i>
+              {{ breadcrumb.label }}
+            </a>
+            <span 
+              *ngIf="!breadcrumb.route"
+              class="text-sm font-medium text-gray-500">
+              <i *ngIf="breadcrumb.icon" [class]="breadcrumb.icon + ' mr-1'"></i>
+              {{ breadcrumb.label }}
+            </span>
+            <i class="fas fa-chevron-right text-gray-400 mx-2 text-xs"></i>
+          </ng-container>
+          <ng-container *ngIf="last">
+            <span class="text-sm font-medium text-gray-900">
+              {{ breadcrumb.label }}
+            </span>
+          </ng-container>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div slot="main">
+    <router-outlet></router-outlet>
+  </div>
+</app-base-layout>

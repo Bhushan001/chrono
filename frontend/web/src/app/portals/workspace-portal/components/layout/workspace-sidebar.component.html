@@ -1,0 +1,81 @@
+<div class="workspace-sidebar" [class.collapsed]="collapsed">
+  <!-- Logo Section -->
+  <div class="logo-section">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i class="fas fa-briefcase text-white text-xl"></i>
+      </div>
+      <div class="logo-text" *ngIf="!collapsed">
+        <h1 class="text-white font-bold text-lg">Chrono Workspace</h1>
+        <p class="text-purple-100 text-xs">Data Processing</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="navigation-menu">
+    <ul class="nav-list">
+      <li 
+        *ngFor="let item of navigationItems" 
+        class="nav-item-wrapper"
+        [class.has-children]="item.children && item.children.length > 0">
+        
+        <!-- Main Navigation Item -->
+        <div 
+          class="nav-item"
+          [class.active]="isItemActive(item.id)"
+          [class.disabled]="item.disabled"
+          (click)="item.children ? onToggleExpansion(item.id) : onNavigate(item.route)"
+          [attr.aria-expanded]="item.children ? isItemExpanded(item.id) : null">
+          
+          <div class="nav-item-content">
+            <i [class]="item.icon + ' nav-icon'"></i>
+            <span class="nav-label" *ngIf="!collapsed">{{ item.label }}</span>
+            <i 
+              *ngIf="item.children && !collapsed" 
+              class="fas fa-chevron-right nav-arrow"
+              [class.rotated]="isItemExpanded(item.id)">
+            </i>
+          </div>
+          
+          <!-- Badge -->
+          <span 
+            *ngIf="item.badge && !collapsed" 
+            class="nav-badge"
+            [class]="'badge-' + (item.badgeColor || 'primary')">
+            {{ item.badge }}
+          </span>
+        </div>
+
+        <!-- Submenu -->
+        <ul 
+          *ngIf="item.children && item.children.length > 0" 
+          class="submenu"
+          [class.expanded]="isItemExpanded(item.id)"
+          [class.collapsed]="collapsed">
+          
+          <li 
+            *ngFor="let child of item.children" 
+            class="submenu-item">
+            <a 
+              class="submenu-link"
+              [class.active]="isItemActive(child.id)"
+              [class.disabled]="child.disabled"
+              (click)="onNavigate(child.route)">
+              <i [class]="child.icon + ' submenu-icon'"></i>
+              <span class="submenu-label" *ngIf="!collapsed">{{ child.label }}</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Sidebar Footer -->
+  <div class="sidebar-footer" *ngIf="!collapsed">
+    <div class="footer-content">
+      <p class="text-xs text-gray-500">Chrono Workspace</p>
+      <p class="text-xs text-gray-400">v1.0.0</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+.workspace-layout {
+  // Workspace-specific layout styles
+  .sidebar {
+    @apply bg-white border-r border-gray-200;
+    
+    // Workspace branding
+    .logo-section {
+      @apply bg-gradient-to-r from-purple-600 to-purple-700;
+    }
+  }
+
+  .navbar {
+    @apply bg-white border-b border-gray-200;
+    
+    // Workspace navbar specific styles
+    .navbar-brand {
+      @apply text-purple-600 font-bold;
+    }
+  }
+
+  .breadcrumbs {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+
+  .main-content {
+    @apply bg-gray-50;
+  }
+}
+
+// Workspace-specific color scheme
+:host {
+  --workspace-primary: #7c3aed;
+  --workspace-primary-dark: #6d28d9;
+  --workspace-secondary: #64748b;
+  --workspace-accent: #a855f7;
+}
+
+// Dark mode support for workspace
+@media (prefers-color-scheme: dark) {
+  .workspace-layout {
+    .sidebar {
+      @apply bg-gray-800 border-gray-700;
+    }
+
+    .navbar {
+      @apply bg-gray-800 border-gray-700;
+    }
+
+    .breadcrumbs {
+      @apply bg-gray-900 border-gray-700;
+    }
+
+    .main-content {
+      @apply bg-gray-900;
+    }
+  }
+}

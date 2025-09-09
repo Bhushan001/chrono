@@ -1,0 +1,91 @@
+// Hub Tenant Management Styles
+.hub-tenant-management {
+  min-height: calc(100vh - 8rem);
+}
+
+.tenant-card {
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Status badge colors
+.status-active {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-pending {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-suspended {
+  @apply bg-red-100 text-red-800;
+}
+
+.status-inactive {
+  @apply bg-gray-100 text-gray-800;
+}
+
+// Action buttons
+.action-button {
+  @apply px-3 py-2 rounded-lg font-medium;
+  
+  &.primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+  
+  &.secondary {
+    @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+  }
+  
+  &.danger {
+    @apply bg-red-100 text-red-700 hover:bg-red-200;
+  }
+}
+
+// Search and filter controls
+.search-container {
+  .search-input {
+    @apply pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+}
+
+.filter-select {
+  @apply border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+// Pagination
+.pagination-container {
+  .pagination-button {
+    @apply px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50;
+    
+    &.active {
+      @apply bg-blue-600 text-white border-blue-600;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .tenants-grid {
+    @apply grid-cols-1;
+  }
+  
+  .action-bar {
+    .flex {
+      @apply flex-col space-y-4;
+    }
+    
+    .search-container {
+      .search-input {
+        @apply w-full;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .tenants-grid {
+    @apply grid-cols-2;
+  }
+}

@@ -174,19 +174,190 @@ A microservices-based application with Angular 19 frontend, multiple Spring Boot
 
 ## Frontend
 
-### Web Application (Angular 19)
-**Purpose**: User interface and client-side application
+### Multi-Tenant Portal Architecture (Angular 19)
+**Purpose**: Role-based user interface with separate portals for different user types
 - **Location**: `frontend/web/`
 - **Port**: 4200 (development)
-- **Dependencies**: Angular 19, TailwindCSS, Material Icons
+- **Dependencies**: Angular 19, TailwindCSS, Font Awesome Icons
+- **Architecture**: Multi-portal with lazy loading and role-based routing
+
+#### Portal Structure
+```
+frontend/web/src/app/portals/
+├── shared-portal/           # Landing, Login, Signup (✅ COMPLETED - No sidebar needed)
+├── hub-portal/             # PLATFORM_ADMIN (with sidebar layout)
+├── console-portal/         # PLATFORM_TENANT_ADMIN (with sidebar layout)
+└── workspace-portal/       # PLATFORM_USER (with sidebar layout)
+```
+
+#### Key Features
+- **Role-Based Access Control**: Three distinct portals based on user roles
+- **Lazy Loading**: Each portal loads independently for optimal performance
+- **Dedicated Layouts**: Separate layout components for authenticated portals (Hub, Console, Workspace)
+- **Shared Portal**: Simple standalone pages (Landing, Login, Signup) without sidebar navigation
+- **Responsive Design**: Mobile-first approach with TailwindCSS
+- **Enterprise UI**: Professional design system with consistent branding
+- **Authentication Flow**: Seamless login with automatic portal redirection
+
+### Portal-Specific Architecture
+
+#### 0. Shared Portal (Public Access)
+**Purpose**: Public-facing pages for unauthenticated users
+- **Location**: `frontend/web/src/app/portals/shared-portal/`
 - **Key Features**:
-  - Standalone components
-  - Responsive design
-  - Material Design icons
-  - TailwindCSS styling
-  - Service integration
-  - Authentication UI
-  - Dashboard and user management
+  - Landing page with product information
+  - User authentication (login/signup)
+  - Public marketing and information pages
+  - No sidebar navigation (standalone pages)
+- **Components**:
+  - `LandingComponent`: Main landing page
+  - `LoginComponent`: User authentication
+  - `SignupComponent`: User registration
+- **Layout**: Simple full-page layouts without navigation sidebar
+- **Status**: ✅ **COMPLETED**
+
+#### 1. Hub Portal (PLATFORM_ADMIN)
+**Purpose**: Platform administration and system management
+- **Location**: `frontend/web/src/app/portals/hub-portal/`
+- **Key Features**:
+  - System-wide tenant management
+  - Global user administration
+  - Platform configuration and settings
+  - Audit logs and system monitoring
+  - Cross-tenant analytics and reporting
+- **Layout Components**:
+  - `HubLayoutComponent`: Main layout container
+  - `HubSidebarComponent`: Navigation sidebar with admin features
+  - `HubNavbarComponent`: Top navigation with system controls
+  - `HubMainComponent`: Main content area
+- **Key Modules**:
+  - Dashboard with system overview
+  - Tenant Management (CRUD operations)
+  - User Management across all tenants
+  - System Settings and Configuration
+  - Audit Logs and Compliance
+
+#### 2. Console Portal (PLATFORM_TENANT_ADMIN)
+**Purpose**: Tenant-specific administration and management
+- **Location**: `frontend/web/src/app/portals/console-portal/`
+- **Key Features**:
+  - Tenant user management
+  - Mapping configuration
+  - Workflow settings
+  - Tenant-specific settings
+  - Usage analytics and reporting
+- **Layout Components**:
+  - `ConsoleLayoutComponent`: Main layout container
+  - `ConsoleSidebarComponent`: Navigation sidebar with tenant features
+  - `ConsoleNavbarComponent`: Top navigation with tenant controls
+  - `ConsoleMainComponent`: Main content area
+- **Key Modules**:
+  - Dashboard with tenant overview
+  - User Management (tenant-scoped)
+  - Mapping Configuration
+  - Workflow Settings
+  - Tenant Settings and Preferences
+
+#### 3. Workspace Portal (PLATFORM_USER)
+**Purpose**: End-user workspace for data processing and workflow execution
+- **Location**: `frontend/web/src/app/portals/workspace-portal/`
+- **Key Features**:
+  - Data mapping interface
+  - Workflow execution
+  - Data processing tools
+  - Reports and analytics
+  - Task management
+- **Layout Components**:
+  - `WorkspaceLayoutComponent`: Main layout container
+  - `WorkspaceSidebarComponent`: Navigation sidebar with user features
+  - `WorkspaceNavbarComponent`: Top navigation with user controls
+  - `WorkspaceMainComponent`: Main content area
+- **Key Modules**:
+  - Dashboard with user tasks
+  - Data Mapping Interface
+  - Workflow Execution
+  - Data Processing Tools
+  - Reports and Analytics
+
+### Lazy Loading Strategy
+
+#### Main App Routing
+```typescript
+const routes: Routes = [
+  {
+    path: '',
+    redirectTo: '/landing',
+    pathMatch: 'full'
+  },
+  {
+    path: 'landing',
+    loadChildren: () => import('./portals/shared-portal/shared-portal.module').then(m => m.SharedPortalModule)
+  },
+  {
+    path: 'hub',
+    loadChildren: () => import('./portals/hub-portal/hub-portal.module').then(m => m.HubPortalModule),
+    canActivate: [RoleGuard],
+    data: { roles: ['PLATFORM_ADMIN'] }
+  },
+  {
+    path: 'console',
+    loadChildren: () => import('./portals/console-portal/console-portal.module').then(m => m.ConsolePortalModule),
+    canActivate: [RoleGuard],
+    data: { roles: ['PLATFORM_TENANT_ADMIN'] }
+  },
+  {
+    path: 'workspace',
+    loadChildren: () => import('./portals/workspace-portal/workspace-portal.module').then(m => m.WorkspacePortalModule),
+    canActivate: [RoleGuard],
+    data: { roles: ['PLATFORM_USER'] }
+  }
+];
+```
+
+#### Role-Based Authentication Flow
+1. **Login Process**: User authenticates through shared portal
+2. **Role Detection**: System identifies user role from JWT token
+3. **Portal Redirection**: Automatic redirect to appropriate portal
+4. **Guard Protection**: Role guards prevent unauthorized access
+5. **Session Management**: Maintains user context across portal
+
+### Shared Components Architecture
+
+#### Layout Components (For Authenticated Portals Only)
+```
+shared/
+├── components/
+│   ├── layout/                    # Only for Hub, Console, Workspace portals
+│   │   ├── base-layout.component.ts
+│   │   ├── base-sidebar.component.ts
+│   │   ├── base-navbar.component.ts
+│   │   └── base-main.component.ts
+│   ├── ui/
+│   │   ├── sidebar-item.component.ts
+│   │   ├── navbar-user-menu.component.ts
+│   │   ├── breadcrumbs.component.ts
+│   │   └── page-header.component.ts
+│   └── common/                    # Used across all portals including shared
+│       ├── loading-spinner.component.ts
+│       ├── error-message.component.ts
+│       ├── confirmation-dialog.component.ts
+│       └── form-components/
+├── services/
+│   ├── layout.service.ts          # Only for authenticated portals
+│   ├── navigation.service.ts      # Only for authenticated portals
+│   ├── permission.service.ts      # Only for authenticated portals
+│   └── auth.service.ts            # Used across all portals
+└── interfaces/
+    ├── layout.interface.ts
+    ├── navigation.interface.ts
+    └── permission.interface.ts
+```
+
+#### Responsive Design Strategy
+- **Mobile-First**: TailwindCSS breakpoints for all screen sizes
+- **Adaptive Sidebar**: Collapsible sidebar for mobile devices
+- **Touch-Friendly**: Optimized for touch interactions
+- **Progressive Enhancement**: Core functionality works on all devices
 
 ## Database
 
@@ -263,12 +434,22 @@ chrono/
 │   ├── api-gateway/
 │   ├── auth/
 │   ├── user/
+│   ├── tenant-service/
 │   ├── mapper/
 │   ├── engine/
 │   ├── orchestrator/
 │   └── etl/
 ├── frontend/
 │   └── web/
+│       └── src/app/
+│           ├── portals/
+│           │   ├── shared-portal/           # Landing, Login, Signup
+│           │   ├── hub-portal/             # PLATFORM_ADMIN
+│           │   ├── console-portal/         # PLATFORM_TENANT_ADMIN
+│           │   └── workspace-portal/       # PLATFORM_USER
+│           ├── shared/                     # Shared components & services
+│           ├── guards/                     # Route guards
+│           └── core/                       # Core services
 ├── database/
 │   ├── scripts/
 │   └── migrations/
@@ -298,17 +479,263 @@ chrono/
 3. Implement Orchestrator Service
 4. Implement ETL Service
 
-### Phase 4: Frontend (Week 7-8)
-1. Set up Angular 19 project
-2. Configure TailwindCSS
-3. Create basic components
-4. Implement authentication UI
+### Phase 4: Frontend Refactoring - Multi-Tenant Portal Implementation
 
-### Phase 5: Integration & Testing (Week 9-10)
-1. Service integration
-2. API testing
-3. Frontend-backend integration
-4. End-to-end testing
+#### **Phase 4A: Foundation & Shared Components (Week 7)**
+**Goal**: Set up the foundation for multi-portal architecture
+
+**Deliverables**:
+1. **Shared Components Structure**:
+   ```
+   src/app/shared/
+   ├── components/
+   │   ├── common/
+   │   │   ├── loading-spinner/
+   │   │   ├── error-message/
+   │   │   ├── confirmation-dialog/
+   │   │   └── form-components/
+   │   └── layout/
+   │       ├── base-layout/
+   │       ├── base-sidebar/
+   │       ├── base-navbar/
+   │       └── base-main/
+   ├── services/
+   │   ├── auth.service.ts
+   │   ├── layout.service.ts
+   │   ├── navigation.service.ts
+   │   └── permission.service.ts
+   ├── guards/
+   │   ├── auth.guard.ts
+   │   ├── role.guard.ts
+   │   └── guest.guard.ts
+   └── interfaces/
+       ├── user.interface.ts
+       ├── layout.interface.ts
+       └── navigation.interface.ts
+   ```
+
+2. **Core Services Implementation**:
+   - Auth service with JWT handling
+   - Layout service for responsive design
+   - Navigation service for routing
+   - Permission service for role-based access
+
+3. **Base Layout Components**:
+   - Base layout component with responsive design
+   - Base sidebar with collapsible functionality
+   - Base navbar with user menu
+   - Base main content area
+
+**Tasks**:
+- [ ] Create shared folder structure
+- [ ] Implement auth service with JWT
+- [ ] Create base layout components
+- [ ] Implement responsive design utilities
+- [ ] Set up TypeScript interfaces
+
+#### **Phase 4B: Portal Structure & Routing (Week 8)**
+**Goal**: Create portal modules and implement lazy loading with role-based routing
+
+**Deliverables**:
+1. **Portal Module Structure**:
+   ```
+   src/app/portals/
+   ├── shared-portal/           # ✅ Already exists
+   ├── hub-portal/
+   │   ├── hub-portal.module.ts
+   │   ├── hub-portal-routing.module.ts
+   │   └── components/
+   ├── console-portal/
+   │   ├── console-portal.module.ts
+   │   ├── console-portal-routing.module.ts
+   │   └── components/
+   └── workspace-portal/
+       ├── workspace-portal.module.ts
+       ├── workspace-portal-routing.module.ts
+       └── components/
+   ```
+
+2. **Lazy Loading Configuration**:
+   - Main app routing with lazy loading
+   - Role-based route guards
+   - Authentication flow integration
+
+3. **Route Guards Implementation**:
+   - Auth guard for protected routes
+   - Role guard for portal-specific access
+   - Guest guard for public routes
+
+**Tasks**:
+- [ ] Create portal module files
+- [ ] Set up lazy loading in main routing
+- [ ] Implement route guards
+- [ ] Create portal-specific routing modules
+- [ ] Test routing and navigation
+
+#### **Phase 4C: Layout Components Implementation (Week 9)**
+**Goal**: Implement portal-specific layout components with navigation
+
+**Deliverables**:
+1. **Hub Portal Layout**:
+   ```
+   hub-portal/layout/
+   ├── hub-layout.component.ts
+   ├── hub-sidebar.component.ts
+   ├── hub-navbar.component.ts
+   └── hub-main.component.ts
+   ```
+
+2. **Console Portal Layout**:
+   ```
+   console-portal/layout/
+   ├── console-layout.component.ts
+   ├── console-sidebar.component.ts
+   ├── console-navbar.component.ts
+   └── console-main.component.ts
+   ```
+
+3. **Workspace Portal Layout**:
+   ```
+   workspace-portal/layout/
+   ├── workspace-layout.component.ts
+   ├── workspace-sidebar.component.ts
+   ├── workspace-navbar.component.ts
+   └── workspace-main.component.ts
+   ```
+
+4. **Navigation Configuration**:
+   - Portal-specific sidebar menus
+   - Role-based navigation items
+   - Responsive navigation behavior
+
+**Tasks**:
+- [ ] Implement Hub layout components
+- [ ] Implement Console layout components
+- [ ] Implement Workspace layout components
+- [ ] Create navigation configurations
+- [ ] Implement responsive sidebar
+- [ ] Add breadcrumb navigation
+
+#### **Phase 4D: Portal-Specific Features (Week 10)**
+**Goal**: Implement core features for each portal
+
+**Deliverables**:
+1. **Hub Portal Features**:
+   - Dashboard with system overview
+   - Tenant management interface
+   - User management across tenants
+   - System settings and configuration
+   - Audit logs viewer
+
+2. **Console Portal Features**:
+   - Dashboard with tenant overview
+   - User management (tenant-scoped)
+   - Mapping configuration interface
+   - Workflow settings
+   - Tenant settings
+
+3. **Workspace Portal Features**:
+   - Dashboard with user tasks
+   - Data mapping interface
+   - Workflow execution tools
+   - Data processing interface
+   - Reports and analytics
+
+4. **Portal-Specific Services**:
+   - Hub service for admin operations
+   - Console service for tenant management
+   - Workspace service for user operations
+
+**Tasks**:
+- [ ] Implement Hub portal dashboard
+- [ ] Implement Console portal dashboard
+- [ ] Implement Workspace portal dashboard
+- [ ] Create portal-specific services
+- [ ] Add portal-specific components
+- [ ] Implement data tables and forms
+
+#### **Phase 4E: Integration & Testing (Week 11)**
+**Goal**: Integrate with backend APIs and implement comprehensive testing
+
+**Deliverables**:
+1. **API Integration**:
+   - HTTP interceptors for authentication
+   - API service layer
+   - Error handling and loading states
+   - Data transformation utilities
+
+2. **Testing Implementation**:
+   - Unit tests for components
+   - Integration tests for services
+   - E2E tests for user flows
+   - Accessibility testing
+
+3. **Performance Optimization**:
+   - Lazy loading optimization
+   - Bundle size analysis
+   - Performance monitoring
+   - Caching strategies
+
+**Tasks**:
+- [ ] Implement HTTP interceptors
+- [ ] Create API service layer
+- [ ] Add comprehensive error handling
+- [ ] Write unit tests
+- [ ] Write integration tests
+- [ ] Implement E2E tests
+- [ ] Performance optimization
+- [ ] Accessibility compliance
+
+### Phase 5: Final Integration & Testing (Week 12)
+**Goal**: Complete system integration and prepare for production
+
+**Deliverables**:
+1. **System Integration**:
+   - Complete frontend-backend integration
+   - Cross-portal functionality testing
+   - Performance optimization
+   - Security audit
+
+2. **Production Readiness**:
+   - User acceptance testing
+   - Documentation completion
+   - Deployment preparation
+   - Monitoring setup
+
+**Tasks**:
+- [ ] Complete system integration testing
+- [ ] Performance optimization
+- [ ] Security audit and penetration testing
+- [ ] User acceptance testing
+- [ ] Documentation completion
+- [ ] Deployment preparation
+
+## Frontend Refactoring Summary
+
+### **Implementation Timeline**
+- **Week 7**: Foundation & Shared Components
+- **Week 8**: Portal Structure & Routing
+- **Week 9**: Layout Components Implementation
+- **Week 10**: Portal-Specific Features
+- **Week 11**: Integration & Testing
+- **Week 12**: Final Integration & Production Readiness
+
+### **Key Benefits**
+- **Modular Architecture**: Each portal is self-contained and maintainable
+- **Performance**: Lazy loading ensures optimal bundle sizes
+- **Security**: Role-based access control with route guards
+- **User Experience**: Seamless navigation based on user roles
+- **Scalability**: Easy to add new portals or modify existing ones
+- **Testing**: Comprehensive testing strategy for all components
+
+### **Success Criteria**
+- [ ] All portals load correctly with lazy loading
+- [ ] Role-based routing works as expected
+- [ ] Responsive design works on all devices
+- [ ] All components have unit tests
+- [ ] E2E tests cover critical user flows
+- [ ] Performance meets enterprise standards
+- [ ] Accessibility compliance achieved
 
 ## Configuration Management
 
@@ -379,23 +806,68 @@ Each service will have its own configuration file with:
 - CI/CD pipeline setup
 - Database clustering
 
+## Current Implementation Status
+
+### ✅ Completed
+- **Project Structure**: Complete microservices architecture setup
+- **Backend Foundation**: All 9 services configured with Spring Boot 3.2.5
+- **Database Setup**: PostgreSQL with comprehensive schema and audit logging
+- **Shared Portal**: Landing, Login, and Signup pages with TailwindCSS
+- **Infrastructure**: Docker Compose with monitoring stack
+- **Documentation**: Comprehensive architecture and setup guides
+
+### 🔄 In Progress
+- **Auth Service**: JWT authentication and role-based access control
+- **User Service**: Multi-tenant user management
+- **Tenant Service**: Tenant isolation and management
+- **Frontend Integration**: API service layer and HTTP interceptors
+
+### ⏳ Pending
+- **Multi-Tenant Portals**: Hub, Console, and Workspace portal implementation
+- **Business Services**: Mapper, Engine, Orchestrator, and ETL services
+- **Database Migrations**: Liquibase setup and migration scripts
+- **Testing Infrastructure**: Comprehensive unit and integration tests
+
 ## Next Steps
 
-1. **Immediate Actions**:
-   - Set up project directory structure
-   - Create Commons Maven project
-   - Set up PostgreSQL database
-   - Initialize Service Registry
+### Immediate Actions (Week 1-2)
+1. **Complete Portal Architecture**:
+   - Create portal module structure
+   - Implement base layout components
+   - Set up lazy loading and role-based routing
+   - Create authentication guards
 
-2. **Development Setup**:
-   - Configure IntelliJ IDEA workspace
-   - Set up Angular CLI and project
-   - Configure database connections
+2. **Backend Integration**:
+   - Complete Auth Service implementation
+   - Implement User Service CRUD operations
+   - Set up Liquibase migrations
+   - Create API service layer in frontend
 
-3. **Documentation**:
-   - API documentation (OpenAPI/Swagger)
-   - Architecture diagrams
-   - Development guidelines
+### Short-term Goals (Week 3-4)
+1. **Portal Implementation**:
+   - Implement Hub portal (PLATFORM_ADMIN)
+   - Implement Console portal (PLATFORM_TENANT_ADMIN)
+   - Implement Workspace portal (PLATFORM_USER)
+   - Add portal-specific services and components
+
+2. **Business Logic**:
+   - Implement Mapper Service
+   - Implement Engine Service
+   - Implement Orchestrator Service
+   - Implement ETL Service
+
+### Medium-term Goals (Week 5-8)
+1. **Integration & Testing**:
+   - Complete frontend-backend integration
+   - Implement comprehensive testing
+   - Add monitoring and logging
+   - Performance optimization
+
+2. **Production Readiness**:
+   - Security audit and penetration testing
+   - User acceptance testing
+   - Deployment preparation
+   - Documentation completion
 
 ---
 

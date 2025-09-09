@@ -1,0 +1,185 @@
+.base-layout {
+  @apply min-h-screen bg-gray-50;
+  display: flex;
+  flex-direction: row;
+
+  &.mobile {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    @apply bg-white border-r border-gray-200 shadow-sm;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 40;
+    transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    &.collapsed {
+      width: 4rem;
+    }
+
+    &.overlay {
+      transform: translateX(-100%);
+      z-index: 50;
+
+      &:not(.collapsed) {
+        transform: translateX(0);
+      }
+    }
+
+    // Mobile styles
+    @media (max-width: 768px) {
+      width: 16rem;
+      transform: translateX(-100%);
+
+      &:not(.collapsed) {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  .sidebar-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50;
+    z-index: 45;
+    display: none;
+
+    @media (max-width: 768px) {
+      display: block;
+    }
+  }
+
+  .main-wrapper {
+    @apply flex-1 flex flex-col;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease-in-out;
+    margin-left: 16rem; // Default sidebar width
+
+    // Collapsed sidebar state
+    .base-layout.sidebar-collapsed & {
+      margin-left: 4rem;
+    }
+
+    // Overlay mode (mobile)
+    .base-layout.sidebar-overlay & {
+      margin-left: 0;
+    }
+
+    .navbar {
+      @apply bg-white border-b border-gray-200 shadow-sm;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 4rem;
+    }
+
+    .breadcrumbs {
+      @apply bg-gray-50 border-b border-gray-200 px-6 py-3;
+      position: sticky;
+      top: 4rem;
+      z-index: 20;
+    }
+
+    .main-content {
+      @apply flex-1 p-6;
+      min-height: calc(100vh - 4rem);
+    }
+
+    .footer {
+      @apply bg-white border-t border-gray-200 px-6 py-4;
+      margin-top: auto;
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    .main-wrapper {
+      margin-left: 0 !important; // Override all margin-left on mobile
+
+      .main-content {
+        @apply px-4 py-4;
+      }
+
+      .breadcrumbs {
+        @apply px-4 py-2;
+      }
+
+      .footer {
+        @apply px-4 py-3;
+      }
+    }
+  }
+
+  // Tablet adjustments
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .main-wrapper {
+      .main-content {
+        @apply px-5 py-5;
+      }
+    }
+  }
+
+  // Desktop adjustments
+  @media (min-width: 1025px) {
+    .main-wrapper {
+      .main-content {
+        @apply px-6 py-6;
+      }
+    }
+  }
+}
+
+// Animation classes
+.sidebar-enter {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.sidebar-exit {
+  animation: slideOutLeft 0.3s ease-in;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+// Dark mode support disabled for hub - using light theme
+// @media (prefers-color-scheme: dark) {
+//   .base-layout {
+//     @apply bg-gray-900;
+
+//     .sidebar {
+//       @apply bg-gray-800 border-gray-700;
+//     }
+
+//     .main-wrapper {
+//       .navbar {
+//         @apply bg-gray-800 border-gray-700;
+//       }
+
+//       .breadcrumbs {
+//         @apply bg-gray-900 border-gray-700;
+//       }
+
+//       .footer {
+//         @apply bg-gray-800 border-gray-700;
+//       }
+//     }
+//   }
+// }

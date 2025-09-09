@@ -1,0 +1,118 @@
+<!-- Enterprise Hub Sidebar -->
+<div class="hub-sidebar" [class.collapsed]="collapsed">
+  <!-- Header Section -->
+  <header class="sidebar-header">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i class="fas fa-cogs"></i>
+      </div>
+      <div class="logo-text" *ngIf="!collapsed">
+        <h1 class="logo-title">Chrono Hub</h1>
+        <p class="logo-subtitle">Platform Administration</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Section -->
+  <nav class="sidebar-nav" role="navigation" aria-label="Main navigation">
+    <ul class="nav-list" role="menubar">
+      <li 
+        *ngFor="let item of navigationItems; let i = index" 
+        class="nav-item-wrapper"
+        [class.has-children]="item.children && item.children.length > 0"
+        [class]="getNavItemAnimationClass(i)"
+        [style.animation-delay]="getAnimationDelay(i)"
+        role="none">
+        
+        <!-- Main Navigation Item -->
+        <button 
+          class="nav-item"
+          [class.active]="isItemActive(item.id)"
+          [class.disabled]="item.disabled"
+          [attr.aria-expanded]="item.children ? isItemExpanded(item.id) : null"
+          [attr.aria-current]="isItemActive(item.id) ? 'page' : null"
+          [attr.title]="collapsed ? item.label : null"
+          (click)="onItemClick(item)"
+          (mouseenter)="onItemMouseEnter(item, $event)"
+          (mouseleave)="onItemMouseLeave()"
+          role="menuitem"
+          tabindex="0">
+          
+          <div class="nav-item-content">
+            <div class="nav-icon">
+              <i [class]="item.icon"></i>
+            </div>
+            <span class="nav-label" *ngIf="!collapsed">{{ item.label }}</span>
+          </div>
+          
+          <!-- Badge -->
+          <span 
+            *ngIf="item.badge && !collapsed" 
+            class="nav-badge"
+            [class]="'badge-' + (item.badgeColor || 'primary')">
+            {{ item.badge }}
+          </span>
+          
+          <!-- Expand Arrow -->
+          <i 
+            *ngIf="item.children && !collapsed" 
+            class="nav-arrow fas fa-chevron-right"
+            [class.rotated]="isItemExpanded(item.id)">
+          </i>
+        </button>
+
+        <!-- Submenu -->
+        <ul 
+          *ngIf="item.children && item.children.length > 0" 
+          class="submenu"
+          [class.expanded]="isItemExpanded(item.id)"
+          [class.collapsed]="collapsed"
+          role="menu">
+          
+          <li 
+            *ngFor="let child of item.children" 
+            class="submenu-item"
+            role="none">
+            <button 
+              class="submenu-link"
+              [class.active]="isItemActive(child.id)"
+              [class.disabled]="child.disabled"
+              [attr.aria-current]="isItemActive(child.id) ? 'page' : null"
+              [attr.title]="collapsed ? child.label : null"
+              (click)="onNavigate(child.route)"
+              (mouseenter)="onItemMouseEnter(child, $event)"
+              (mouseleave)="onItemMouseLeave()"
+              role="menuitem"
+              tabindex="0">
+              <i [class]="child.icon" class="submenu-icon"></i>
+              <span class="submenu-label" *ngIf="!collapsed">{{ child.label }}</span>
+            </button>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Footer Section -->
+  <footer class="sidebar-footer">
+    <div class="footer-content">
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span class="status-text" *ngIf="!collapsed">System Online</span>
+      </div>
+      <div class="version-info">
+        <p class="version-text">v1.0.0</p>
+        <p class="copyright-text" *ngIf="!collapsed">© 2024 All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tooltip for collapsed state -->
+  <div 
+    *ngIf="collapsed && hoveredItem" 
+    class="sidebar-tooltip"
+    [style.left]="tooltipPosition.x + 'px'"
+    [style.top]="tooltipPosition.y + 'px'">
+    {{ hoveredItem.label }}
+  </div>
+</div>
