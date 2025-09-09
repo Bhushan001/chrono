@@ -1,0 +1,296 @@
+/* Hub Portal Standardized Styles */
+
+/* ===== FONT SIZES ===== */
+.hub-button {
+  @apply text-sm font-medium;
+}
+
+.hub-button-sm {
+  @apply text-xs font-medium;
+}
+
+.hub-button-lg {
+  @apply text-base font-medium;
+}
+
+.hub-input {
+  @apply text-sm;
+}
+
+.hub-select {
+  @apply text-sm;
+}
+
+.hub-label {
+  @apply text-sm font-medium;
+}
+
+.hub-text {
+  @apply text-sm;
+}
+
+.hub-text-sm {
+  @apply text-xs;
+}
+
+.hub-text-lg {
+  @apply text-base;
+}
+
+/* ===== BUTTON STYLES ===== */
+.hub-btn {
+  @apply hub-button px-4 py-2 rounded-lg border;
+}
+
+.hub-btn-primary {
+  @apply hub-btn bg-blue-600 text-white border-blue-600 hover:bg-blue-700 hover:border-blue-700;
+}
+
+.hub-btn-secondary {
+  @apply hub-btn bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200 hover:border-gray-400;
+}
+
+.hub-btn-success {
+  @apply hub-btn bg-green-600 text-white border-green-600 hover:bg-green-700 hover:border-green-700;
+}
+
+.hub-btn-danger {
+  @apply hub-btn bg-red-600 text-white border-red-600 hover:bg-red-700 hover:border-red-700;
+}
+
+.hub-btn-warning {
+  @apply hub-btn bg-yellow-600 text-white border-yellow-600 hover:bg-yellow-700 hover:border-yellow-700;
+}
+
+.hub-btn-sm {
+  @apply hub-button-sm px-3 py-1.5 rounded-md;
+}
+
+.hub-btn-lg {
+  @apply hub-button-lg px-6 py-3 rounded-lg;
+}
+
+/* ===== INPUT STYLES ===== */
+.hub-input-field {
+  @apply hub-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.hub-select-field {
+  @apply hub-select w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.hub-search-input {
+  @apply hub-input pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+/* ===== CARD STYLES ===== */
+.hub-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.hub-card-header {
+  @apply p-6 border-b border-gray-200;
+}
+
+.hub-card-body {
+  @apply p-6;
+}
+
+.hub-card-footer {
+  @apply p-6 border-t border-gray-200;
+}
+
+/* ===== PAGE LAYOUT ===== */
+.hub-page {
+  @apply min-h-full;
+}
+
+.hub-page-header {
+  @apply mb-6;
+}
+
+.hub-page-title {
+  @apply text-2xl font-bold text-gray-900 mb-2;
+}
+
+.hub-page-subtitle {
+  @apply text-sm text-gray-600;
+}
+
+.hub-page-content {
+  @apply space-y-6;
+}
+
+/* ===== ACTION BAR ===== */
+.hub-action-bar {
+  @apply hub-card p-4 mb-6;
+}
+
+.hub-action-bar-content {
+  @apply flex items-center justify-between;
+}
+
+.hub-action-bar-left {
+  @apply flex items-center space-x-4;
+}
+
+.hub-action-bar-right {
+  @apply flex items-center space-x-2;
+}
+
+/* ===== TABLE STYLES ===== */
+.hub-table {
+  @apply hub-card overflow-hidden;
+}
+
+.hub-table-header {
+  @apply bg-gray-50 px-6 py-3 border-b border-gray-200;
+}
+
+.hub-table-body {
+  @apply bg-white divide-y divide-gray-200;
+}
+
+.hub-table-row {
+  @apply hover:bg-gray-50 transition-colors duration-150;
+}
+
+.hub-table-cell {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+}
+
+.hub-table-cell-secondary {
+  @apply px-6 py-4 text-sm text-gray-500;
+}
+
+/* ===== BADGE STYLES ===== */
+.hub-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.hub-badge-success {
+  @apply hub-badge bg-green-100 text-green-800;
+}
+
+.hub-badge-warning {
+  @apply hub-badge bg-yellow-100 text-yellow-800;
+}
+
+.hub-badge-danger {
+  @apply hub-badge bg-red-100 text-red-800;
+}
+
+.hub-badge-info {
+  @apply hub-badge bg-blue-100 text-blue-800;
+}
+
+.hub-badge-gray {
+  @apply hub-badge bg-gray-100 text-gray-800;
+}
+
+/* ===== TAB STYLES ===== */
+.hub-tabs {
+  @apply hub-card;
+}
+
+.hub-tab-nav {
+  @apply border-b border-gray-200;
+}
+
+.hub-tab-list {
+  @apply -mb-px flex space-x-8 px-6;
+}
+
+.hub-tab-button {
+  @apply hub-text whitespace-nowrap py-4 px-1 border-b-2 font-medium;
+}
+
+.hub-tab-button-active {
+  @apply hub-tab-button border-blue-500 text-blue-600;
+}
+
+.hub-tab-button-inactive {
+  @apply hub-tab-button border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300;
+}
+
+/* ===== FORM STYLES ===== */
+.hub-form-group {
+  @apply space-y-2;
+}
+
+.hub-form-label {
+  @apply hub-label text-gray-700;
+}
+
+.hub-form-input {
+  @apply hub-input-field;
+}
+
+.hub-form-select {
+  @apply hub-select-field;
+}
+
+.hub-form-textarea {
+  @apply hub-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none;
+}
+
+/* ===== GRID LAYOUTS ===== */
+.hub-grid-1 {
+  @apply grid grid-cols-1 gap-6;
+}
+
+.hub-grid-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.hub-grid-3 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.hub-grid-4 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+/* ===== RESPONSIVE UTILITIES ===== */
+@media (max-width: 1024px) {
+  .hub-action-bar-content {
+    @apply flex-col space-y-4;
+  }
+  
+  .hub-action-bar-left {
+    @apply flex-wrap gap-3;
+  }
+  
+  .hub-search-input {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hub-action-bar-content {
+    @apply flex-col space-y-4;
+  }
+  
+  .hub-action-bar-left {
+    @apply w-full flex-col gap-3;
+  }
+  
+  .hub-action-bar-right {
+    @apply w-full justify-stretch;
+  }
+  
+  .hub-search-input {
+    @apply w-full;
+  }
+  
+  .hub-select-field,
+  .hub-input-field {
+    @apply w-full;
+  }
+  
+  .hub-grid-2,
+  .hub-grid-3,
+  .hub-grid-4 {
+    @apply grid-cols-1;
+  }
+}

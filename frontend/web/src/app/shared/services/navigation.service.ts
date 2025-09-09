@@ -39,24 +39,6 @@ export class NavigationService {
         icon: 'fas fa-building',
         route: '/hub/tenants',
         permissions: [UserRole.PLATFORM_ADMIN],
-        children: [
-          {
-            id: 'tenant-list',
-            label: 'All Tenants',
-            icon: 'fas fa-list',
-            route: '/hub/tenants/list',
-            permissions: [UserRole.PLATFORM_ADMIN],
-            order: 1
-          },
-          {
-            id: 'tenant-create',
-            label: 'Create Tenant',
-            icon: 'fas fa-plus',
-            route: '/hub/tenants/create',
-            permissions: [UserRole.PLATFORM_ADMIN],
-            order: 2
-          }
-        ],
         order: 2
       },
       {

@@ -6,16 +6,16 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="hub-dashboard p-6">
+    <div class="hub-page">
       <!-- Page Header -->
-      <div class="page-header mb-8">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Hub Dashboard</h1>
-        <p class="text-gray-600">Platform administration overview and system monitoring</p>
+      <div class="hub-page-header">
+        <h1 class="hub-page-title">Hub Dashboard</h1>
+        <p class="hub-page-subtitle">Platform administration overview and system monitoring</p>
       </div>
 
       <!-- Statistics Cards -->
-      <div class="stats-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div class="stat-card bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div class="hub-grid-4 mb-8">
+        <div class="hub-card hub-card-body">
           <div class="flex items-center justify-between">
             <div>
               <p class="text-sm font-medium text-gray-600">Total Tenants</p>

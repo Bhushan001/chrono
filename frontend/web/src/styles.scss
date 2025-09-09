@@ -5,6 +5,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hub Portal Standardized Styles */
+@import './app/portals/hub-portal/hub-portal-styles.scss';
+
 /* Base Styles */
 @layer base {
   html {
