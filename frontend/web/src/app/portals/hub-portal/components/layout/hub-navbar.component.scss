@@ -1,259 +1,41 @@
 .hub-navbar {
-  @apply bg-white border-b border-gray-200 shadow-sm;
-  height: 4rem;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
 
-  .navbar-content {
-    @apply flex items-center justify-between h-full px-6;
+.notification-dropdown,
+.user-dropdown {
+  animation: fadeIn 0.2s ease-out;
+}
 
-    .navbar-left {
-      @apply flex items-center space-x-4;
-
-      .sidebar-toggle {
-        @apply p-2 rounded-lg hover:bg-gray-100 transition-colors;
-        
-        i {
-          @apply text-lg;
-        }
-      }
-
-      .page-title {
-        h1 {
-          @apply text-lg font-semibold text-gray-900;
-        }
-      }
-    }
-
-    .navbar-right {
-      @apply flex items-center space-x-4;
-
-      .search-container {
-        .search-input-wrapper {
-          @apply relative;
-
-          .search-icon {
-            @apply absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400;
-          }
-
-          .search-input {
-            @apply pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
-          }
-        }
-      }
-
-      .notification-container {
-        @apply relative;
-
-        .notification-button {
-          @apply relative p-2 rounded-lg hover:bg-gray-100 transition-colors;
-
-          &.active {
-            @apply bg-blue-50 text-blue-600;
-          }
-
-          i {
-            @apply text-lg;
-          }
-
-          .notification-badge {
-            @apply absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center;
-          }
-        }
-
-        .notification-dropdown {
-          @apply absolute right-0 top-full mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50 opacity-0 invisible transition-all duration-200;
-
-          &.show {
-            @apply opacity-100 visible;
-          }
-
-          .dropdown-header {
-            @apply flex items-center justify-between p-4 border-b border-gray-200;
-
-            h3 {
-              @apply text-sm font-medium text-gray-900;
-            }
-
-            .mark-all-read {
-              @apply text-xs text-blue-600 hover:text-blue-800;
-            }
-          }
-
-          .dropdown-content {
-            @apply max-h-64 overflow-y-auto;
-
-            .notification-item {
-              @apply flex items-start space-x-3 p-4 hover:bg-gray-50;
-
-              .notification-icon {
-                @apply flex-shrink-0 w-8 h-8 flex items-center justify-center;
-
-                i {
-                  @apply text-sm;
-                }
-              }
-
-              .notification-content {
-                @apply flex-1 min-w-0;
-
-                .notification-title {
-                  @apply text-sm font-medium text-gray-900;
-                }
-
-                .notification-time {
-                  @apply text-xs text-gray-500 mt-1;
-                }
-              }
-            }
-          }
-
-          .dropdown-footer {
-            @apply p-4 border-t border-gray-200;
-
-            .view-all-link {
-              @apply text-sm text-blue-600 hover:text-blue-800;
-            }
-          }
-        }
-      }
-
-      .user-menu-container {
-        @apply relative;
-
-        .user-menu-button {
-          @apply flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 transition-colors;
-
-          &.active {
-            @apply bg-blue-50;
-          }
-
-          .user-avatar {
-            @apply w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center;
-
-            .avatar-text {
-              @apply text-white text-sm font-medium;
-            }
-          }
-
-          .user-info {
-            @apply flex flex-col items-start;
-
-            .user-name {
-              @apply text-sm font-medium text-gray-900;
-            }
-
-            .user-role {
-              @apply text-xs text-gray-500;
-            }
-          }
-
-          .user-menu-arrow {
-            @apply text-gray-400 text-xs;
-          }
-        }
-
-        .user-dropdown {
-          @apply absolute right-0 top-full mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-lg z-50 opacity-0 invisible transition-all duration-200;
-
-          &.show {
-            @apply opacity-100 visible;
-          }
-
-          .dropdown-header {
-            @apply p-4 border-b border-gray-200;
-
-            .user-profile {
-              @apply flex items-center space-x-3;
-
-              .profile-avatar {
-                @apply w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center;
-
-                .avatar-text {
-                  @apply text-white font-medium;
-                }
-              }
-
-              .profile-info {
-                @apply flex-1 min-w-0;
-
-                .profile-name {
-                  @apply text-sm font-medium text-gray-900 truncate;
-                }
-
-                .profile-email {
-                  @apply text-xs text-gray-500 truncate;
-                }
-              }
-            }
-          }
-
-          .dropdown-content {
-            @apply py-2;
-
-            .dropdown-item {
-              @apply flex items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors;
-
-              i {
-                @apply w-4 h-4 text-gray-400;
-              }
-
-              &.logout-item {
-                @apply text-red-600 hover:bg-red-50;
-
-                i {
-                  @apply text-red-500;
-                }
-              }
-            }
-
-            .dropdown-divider {
-              @apply border-t border-gray-200 my-2;
-            }
-          }
-        }
-      }
-    }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-// Mobile responsive styles
+.notification-button.active {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1d4ed8;
+}
+
+.user-menu-button.active {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+/* Mobile responsive */
 @media (max-width: 768px) {
-  .hub-navbar {
-    .navbar-content {
-      @apply px-4;
+  .search-container {
+    display: none;
+  }
 
-      .navbar-left {
-        .page-title {
-          h1 {
-            @apply text-base;
-          }
-        }
-      }
-
-      .navbar-right {
-        .search-container {
-          .search-input-wrapper {
-            .search-input {
-              @apply w-48;
-            }
-          }
-        }
-
-        .user-menu-container {
-          .user-menu-button {
-            .user-info {
-              @apply hidden;
-            }
-          }
-        }
-      }
-    }
+  .user-info {
+    display: none;
   }
 }
-
-// Dark mode support disabled - using light theme only
-// @media (prefers-color-scheme: dark) {
-//   .hub-navbar {
-//     @apply bg-gray-800 border-gray-700;
-//     // ... dark mode styles removed
-//   }
-// }

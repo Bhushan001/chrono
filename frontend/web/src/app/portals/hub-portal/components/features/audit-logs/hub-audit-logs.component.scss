@@ -108,28 +108,13 @@
 
 /* Search and filter controls */
 .search-container {
-  .search-input {
-    padding-left: 2.5rem;
-    padding-right: 1rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    width: 16rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.5rem;
-  }
-  
-  .search-input:focus {
-    outline: none;
-    ring: 2px;
-    ring-color: #3b82f6;
-    border-color: transparent;
-  }
+  // search-input class is now defined in hub-portal-styles.scss
 }
 
 .filter-select {
   border: 1px solid #d1d5db;
   border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.625rem 0.75rem; /* py-2.5 equivalent */
 }
 
 .filter-select:focus {

@@ -1,0 +1,149 @@
+{
+  "auditLogs": [
+    {
+      "id": "1",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "action": "USER_LOGIN",
+      "userId": "2",
+      "userEmail": "tenant1.admin@company.com",
+      "userName": "Sarah Tenant Admin",
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "ipAddress": "192.168.1.100",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "details": {
+        "loginMethod": "password",
+        "success": true,
+        "sessionDuration": null
+      }
+    },
+    {
+      "id": "2",
+      "timestamp": "2024-01-15T09:45:00Z",
+      "action": "USER_CREATED",
+      "userId": "1",
+      "userEmail": "admin@chrono.com",
+      "userName": "John Admin",
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "ipAddress": "192.168.1.50",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+      "details": {
+        "newUserId": "3",
+        "newUserEmail": "user1@company.com",
+        "newUserName": "Mike User",
+        "role": "PLATFORM_USER"
+      }
+    },
+    {
+      "id": "3",
+      "timestamp": "2024-01-15T09:30:00Z",
+      "action": "API_CALL",
+      "userId": "3",
+      "userEmail": "user1@company.com",
+      "userName": "Mike User",
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "ipAddress": "192.168.1.75",
+      "userAgent": "Chrono-API-Client/1.0",
+      "details": {
+        "endpoint": "/api/v1/loans/process",
+        "method": "POST",
+        "statusCode": 200,
+        "responseTime": 245,
+        "requestSize": "2.1 KB",
+        "responseSize": "1.8 KB"
+      }
+    },
+    {
+      "id": "4",
+      "timestamp": "2024-01-15T08:15:00Z",
+      "action": "TENANT_SETTINGS_UPDATED",
+      "userId": "2",
+      "userEmail": "tenant1.admin@company.com",
+      "userName": "Sarah Tenant Admin",
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "ipAddress": "192.168.1.100",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "details": {
+        "settingsChanged": ["maxUsers", "dataRetentionDays"],
+        "oldValues": {
+          "maxUsers": 50,
+          "dataRetentionDays": 1825
+        },
+        "newValues": {
+          "maxUsers": 100,
+          "dataRetentionDays": 2555
+        }
+      }
+    },
+    {
+      "id": "5",
+      "timestamp": "2024-01-14T16:45:00Z",
+      "action": "USER_LOGIN_FAILED",
+      "userId": null,
+      "userEmail": "admin@acme-financial.com",
+      "userName": null,
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "ipAddress": "203.0.113.42",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "details": {
+        "loginMethod": "password",
+        "failureReason": "invalid_password",
+        "attemptCount": 3
+      }
+    },
+    {
+      "id": "6",
+      "timestamp": "2024-01-14T14:20:00Z",
+      "action": "TENANT_REGISTERED",
+      "userId": null,
+      "userEmail": "admin@creditunionplus.org",
+      "userName": "Robert Credit Admin",
+      "tenantId": "tenant-3",
+      "tenantName": "Credit Union Plus",
+      "ipAddress": "198.51.100.25",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+      "details": {
+        "plan": "BASIC",
+        "domain": "creditunionplus.org",
+        "status": "PENDING"
+      }
+    }
+  ],
+  "totalCount": 6,
+  "filters": {
+    "actions": [
+      "USER_LOGIN",
+      "USER_LOGOUT",
+      "USER_CREATED",
+      "USER_UPDATED",
+      "USER_DELETED",
+      "TENANT_CREATED",
+      "TENANT_UPDATED",
+      "TENANT_DELETED",
+      "TENANT_REGISTERED",
+      "TENANT_SETTINGS_UPDATED",
+      "API_CALL",
+      "USER_LOGIN_FAILED",
+      "PASSWORD_CHANGED",
+      "ROLE_CHANGED"
+    ],
+    "tenants": [
+      {
+        "id": "tenant-1",
+        "name": "Acme Financial Corp"
+      },
+      {
+        "id": "tenant-2",
+        "name": "First National Bank"
+      },
+      {
+        "id": "tenant-3",
+        "name": "Credit Union Plus"
+      }
+    ]
+  }
+}

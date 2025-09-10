@@ -83,11 +83,11 @@
           <div class="user-avatar">
             <span class="avatar-text">{{ getUserInitials() }}</span>
           </div>
-          <div class="user-info">
+          <div class="user-info" *ngIf="!sidebarCollapsed">
             <span class="user-name">{{ getUserDisplayName() }}</span>
             <span class="user-role">{{ getUserRoleDisplay() }}</span>
           </div>
-          <i class="fas fa-chevron-down user-menu-arrow"></i>
+          <i class="fas fa-chevron-down user-menu-arrow" *ngIf="!sidebarCollapsed"></i>
         </button>
 
         <!-- User Dropdown -->

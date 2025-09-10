@@ -45,13 +45,11 @@
 
 // Search and filter controls
 .search-container {
-  .search-input {
-    @apply pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
-  }
+  // search-input class is now defined in hub-portal-styles.scss
 }
 
 .filter-select {
-  @apply border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  @apply border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-transparent;
 }
 
 // Pagination

@@ -1,0 +1,76 @@
+{
+  "notifications": [
+    {
+      "id": "1",
+      "type": "user",
+      "title": "New tenant registered",
+      "message": "Credit Union Plus has registered for the platform and is pending approval.",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "isRead": false,
+      "priority": "medium",
+      "action": {
+        "type": "navigate",
+        "route": "/hub/tenants/tenant-3",
+        "label": "Review Tenant"
+      }
+    },
+    {
+      "id": "2",
+      "type": "warning",
+      "title": "System maintenance scheduled",
+      "message": "Scheduled maintenance will occur on January 20th from 2:00 AM to 4:00 AM EST.",
+      "timestamp": "2024-01-14T16:45:00Z",
+      "isRead": false,
+      "priority": "high",
+      "action": {
+        "type": "navigate",
+        "route": "/hub/settings/maintenance",
+        "label": "View Details"
+      }
+    },
+    {
+      "id": "3",
+      "type": "success",
+      "title": "Backup completed successfully",
+      "message": "Daily backup completed successfully. 2.5 GB of data backed up.",
+      "timestamp": "2024-01-14T03:00:00Z",
+      "isRead": true,
+      "priority": "low",
+      "action": {
+        "type": "navigate",
+        "route": "/hub/monitoring/backups",
+        "label": "View Backup Log"
+      }
+    },
+    {
+      "id": "4",
+      "type": "info",
+      "title": "API usage approaching limit",
+      "message": "First National Bank has used 85% of their monthly API quota.",
+      "timestamp": "2024-01-13T14:20:00Z",
+      "isRead": false,
+      "priority": "medium",
+      "action": {
+        "type": "navigate",
+        "route": "/hub/tenants/tenant-2/usage",
+        "label": "View Usage"
+      }
+    },
+    {
+      "id": "5",
+      "type": "error",
+      "title": "Failed login attempt detected",
+      "message": "Multiple failed login attempts detected for user admin@acme-financial.com",
+      "timestamp": "2024-01-12T09:15:00Z",
+      "isRead": true,
+      "priority": "high",
+      "action": {
+        "type": "navigate",
+        "route": "/hub/security/audit-logs",
+        "label": "View Security Log"
+      }
+    }
+  ],
+  "unreadCount": 3,
+  "totalCount": 5
+}

@@ -22,7 +22,7 @@
 }
 
 .hub-label {
-  @apply text-sm font-medium;
+  @apply text-xs font-semibold;
 }
 
 .hub-text {
@@ -72,15 +72,19 @@
 
 /* ===== INPUT STYLES ===== */
 .hub-input-field {
-  @apply hub-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  @apply hub-input w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
 }
 
 .hub-select-field {
-  @apply hub-select w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  @apply hub-select w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
 }
 
 .hub-search-input {
-  @apply hub-input pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  @apply hub-input pl-10 pr-4 py-2.5 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.search-input {
+  @apply pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-hub-500 focus:border-transparent text-sm;
 }
 
 /* ===== CARD STYLES ===== */
@@ -202,11 +206,11 @@
 }
 
 .hub-tab-button {
-  @apply hub-text whitespace-nowrap py-4 px-1 border-b-2 font-medium;
+  @apply text-xs font-semibold whitespace-nowrap py-3 px-1 border-b-2;
 }
 
 .hub-tab-button-active {
-  @apply hub-tab-button border-blue-500 text-blue-600;
+  @apply hub-tab-button border-hub-500 text-hub-600;
 }
 
 .hub-tab-button-inactive {
@@ -231,7 +235,7 @@
 }
 
 .hub-form-textarea {
-  @apply hub-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none;
+  @apply hub-input w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none;
 }
 
 /* ===== GRID LAYOUTS ===== */

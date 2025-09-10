@@ -7,7 +7,8 @@ import { ThemeService, PortalTheme } from '../../../../shared/services/ui/theme.
 import { LayoutService } from '../../../../shared/services/layout.service';
 import { NavigationService } from '../../../../shared/services/navigation.service';
 import { AuthService } from '../../../../shared/services/auth.service';
-import { User } from '../../../../shared/interfaces/user.interface';
+import { MockDataService } from '../../../../shared/services/mock-data.service';
+import { User, UserRole } from '../../../../shared/interfaces/user.interface';
 import { HubSidebarComponent } from './hub-sidebar.component';
 import { HubNavbarComponent } from './hub-navbar.component';
 
@@ -31,7 +32,8 @@ export class HubLayoutComponent implements OnInit, OnDestroy {
     private themeService: ThemeService,
     private layoutService: LayoutService,
     private navigationService: NavigationService,
-    private authService: AuthService
+    private authService: AuthService,
+    private mockDataService: MockDataService
   ) {}
 
   ngOnInit(): void {
@@ -47,9 +49,23 @@ export class HubLayoutComponent implements OnInit, OnDestroy {
 
   private initializeLayout(): void {
     this.currentUser = this.authService.getCurrentUser();
+    
+    // If no user is set, initialize with mock platform admin user for development
+    if (!this.currentUser) {
+      this.initializeMockUser();
+    }
+    
     this.sidebarCollapsed = this.layoutService.getSidebarState();
     this.isMobile = this.layoutService.isMobile();
     this.breadcrumbs = this.navigationService.getBreadcrumbs();
+  }
+
+  private initializeMockUser(): void {
+    const mockUser = this.mockDataService.getUserByRole(UserRole.PLATFORM_ADMIN);
+    const mockAuthResponse = this.mockDataService.getMockAuthResponse(mockUser);
+    this.authService.setMockAuthData(mockAuthResponse);
+    this.currentUser = mockUser;
+    console.log('Initialized mock user for hub portal:', mockUser);
   }
 
   private subscribeToServices(): void {

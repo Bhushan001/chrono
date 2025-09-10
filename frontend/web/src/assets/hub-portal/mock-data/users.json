@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@chrono.com",
+      "fullName": "John Admin",
+      "role": "PLATFORM_ADMIN",
+      "tenantId": null,
+      "tenantName": null,
+      "isActive": true,
+      "lastLoginAt": "2024-01-15T10:30:00Z",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-01-15T10:30:00Z",
+      "profile": {
+        "avatar": null,
+        "phone": "+1-555-0123",
+        "department": "Platform Administration",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "id": "2",
+      "email": "tenant1.admin@company.com",
+      "fullName": "Sarah Tenant Admin",
+      "role": "PLATFORM_TENANT_ADMIN",
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "isActive": true,
+      "lastLoginAt": "2024-01-14T14:20:00Z",
+      "createdAt": "2024-01-02T00:00:00Z",
+      "updatedAt": "2024-01-14T14:20:00Z",
+      "profile": {
+        "avatar": null,
+        "phone": "+1-555-0124",
+        "department": "IT Administration",
+        "timezone": "America/Chicago"
+      }
+    },
+    {
+      "id": "3",
+      "email": "user1@company.com",
+      "fullName": "Mike User",
+      "role": "PLATFORM_USER",
+      "tenantId": "tenant-1",
+      "tenantName": "Acme Financial Corp",
+      "isActive": true,
+      "lastLoginAt": "2024-01-15T09:15:00Z",
+      "createdAt": "2024-01-03T00:00:00Z",
+      "updatedAt": "2024-01-15T09:15:00Z",
+      "profile": {
+        "avatar": null,
+        "phone": "+1-555-0125",
+        "department": "Loan Processing",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "id": "4",
+      "email": "tenant2.admin@bank.com",
+      "fullName": "Lisa Bank Admin",
+      "role": "PLATFORM_TENANT_ADMIN",
+      "tenantId": "tenant-2",
+      "tenantName": "First National Bank",
+      "isActive": true,
+      "lastLoginAt": "2024-01-13T16:45:00Z",
+      "createdAt": "2024-01-04T00:00:00Z",
+      "updatedAt": "2024-01-13T16:45:00Z",
+      "profile": {
+        "avatar": null,
+        "phone": "+1-555-0126",
+        "department": "Digital Banking",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "id": "5",
+      "email": "user2@bank.com",
+      "fullName": "David Processor",
+      "role": "PLATFORM_USER",
+      "tenantId": "tenant-2",
+      "tenantName": "First National Bank",
+      "isActive": false,
+      "lastLoginAt": "2024-01-10T11:30:00Z",
+      "createdAt": "2024-01-05T00:00:00Z",
+      "updatedAt": "2024-01-10T11:30:00Z",
+      "profile": {
+        "avatar": null,
+        "phone": "+1-555-0127",
+        "department": "Credit Analysis",
+        "timezone": "America/Chicago"
+      }
+    }
+  ],
+  "totalCount": 5,
+  "activeCount": 4,
+  "inactiveCount": 1
+}

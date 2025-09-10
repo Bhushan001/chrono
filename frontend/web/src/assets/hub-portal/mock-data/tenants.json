@@ -1,0 +1,122 @@
+{
+  "tenants": [
+    {
+      "id": "tenant-1",
+      "name": "Acme Financial Corp",
+      "domain": "acme-financial.com",
+      "status": "ACTIVE",
+      "plan": "ENTERPRISE",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-01-15T10:30:00Z",
+      "settings": {
+        "maxUsers": 100,
+        "dataRetentionDays": 2555,
+        "features": {
+          "advancedAnalytics": true,
+          "customBranding": true,
+          "apiAccess": true,
+          "prioritySupport": true
+        }
+      },
+      "contact": {
+        "primaryContact": "Sarah Tenant Admin",
+        "email": "admin@acme-financial.com",
+        "phone": "+1-555-0100",
+        "address": {
+          "street": "123 Financial Street",
+          "city": "New York",
+          "state": "NY",
+          "zipCode": "10001",
+          "country": "USA"
+        }
+      },
+      "usage": {
+        "totalUsers": 25,
+        "activeUsers": 23,
+        "monthlyApiCalls": 15000,
+        "storageUsed": "2.5 GB",
+        "lastActivity": "2024-01-15T10:30:00Z"
+      }
+    },
+    {
+      "id": "tenant-2",
+      "name": "First National Bank",
+      "domain": "firstnational.com",
+      "status": "ACTIVE",
+      "plan": "PROFESSIONAL",
+      "createdAt": "2024-01-02T00:00:00Z",
+      "updatedAt": "2024-01-14T16:45:00Z",
+      "settings": {
+        "maxUsers": 50,
+        "dataRetentionDays": 1825,
+        "features": {
+          "advancedAnalytics": false,
+          "customBranding": true,
+          "apiAccess": true,
+          "prioritySupport": false
+        }
+      },
+      "contact": {
+        "primaryContact": "Lisa Bank Admin",
+        "email": "admin@firstnational.com",
+        "phone": "+1-555-0200",
+        "address": {
+          "street": "456 Banking Avenue",
+          "city": "Chicago",
+          "state": "IL",
+          "zipCode": "60601",
+          "country": "USA"
+        }
+      },
+      "usage": {
+        "totalUsers": 15,
+        "activeUsers": 14,
+        "monthlyApiCalls": 8500,
+        "storageUsed": "1.2 GB",
+        "lastActivity": "2024-01-14T16:45:00Z"
+      }
+    },
+    {
+      "id": "tenant-3",
+      "name": "Credit Union Plus",
+      "domain": "creditunionplus.org",
+      "status": "PENDING",
+      "plan": "BASIC",
+      "createdAt": "2024-01-10T00:00:00Z",
+      "updatedAt": "2024-01-10T00:00:00Z",
+      "settings": {
+        "maxUsers": 20,
+        "dataRetentionDays": 1095,
+        "features": {
+          "advancedAnalytics": false,
+          "customBranding": false,
+          "apiAccess": false,
+          "prioritySupport": false
+        }
+      },
+      "contact": {
+        "primaryContact": "Robert Credit Admin",
+        "email": "admin@creditunionplus.org",
+        "phone": "+1-555-0300",
+        "address": {
+          "street": "789 Union Boulevard",
+          "city": "Los Angeles",
+          "state": "CA",
+          "zipCode": "90210",
+          "country": "USA"
+        }
+      },
+      "usage": {
+        "totalUsers": 0,
+        "activeUsers": 0,
+        "monthlyApiCalls": 0,
+        "storageUsed": "0 MB",
+        "lastActivity": null
+      }
+    }
+  ],
+  "totalCount": 3,
+  "activeCount": 2,
+  "pendingCount": 1,
+  "suspendedCount": 0
+}
