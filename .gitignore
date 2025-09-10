@@ -98,3 +98,27 @@ buildNumber.properties
 # Temporary files
 *.tmp
 *.temp
+
+# Liquibase
+liquibase.properties
+liquibase.log
+
+# Application specific
+application-local.yml
+application-dev.yml
+application-prod.yml
+
+# Monitoring
+prometheus_data/
+grafana_data/
+
+# Docker volumes
+docker-volumes/
+
+# Backup files
+*.bak
+*.backup
+
+# Lock files
+package-lock.json
+yarn.lock

@@ -1,16 +1,23 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterOutlet, RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { LayoutService } from '../../../../shared/services/layout.service';
 import { NavigationService } from '../../../../shared/services/navigation.service';
 import { AuthService } from '../../../../shared/services/auth.service';
-import { User } from '../../../../shared/interfaces/user.interface';
+import { ThemeService } from '../../../../shared/services/ui/theme.service';
+import { MockDataService } from '../../../../shared/services/mock-data.service';
+import { User, UserRole } from '../../../../shared/interfaces/user.interface';
+import { WorkspaceSidebarComponent } from './workspace-sidebar.component';
+import { WorkspaceNavbarComponent } from './workspace-navbar.component';
 
 @Component({
   selector: 'app-workspace-layout',
   templateUrl: './workspace-layout.component.html',
   styleUrls: ['./workspace-layout.component.scss'],
-  standalone: false
+  standalone: true,
+  imports: [CommonModule, RouterOutlet, RouterModule, WorkspaceSidebarComponent, WorkspaceNavbarComponent]
 })
 export class WorkspaceLayoutComponent implements OnInit, OnDestroy {
   currentUser: User | null = null;
@@ -23,12 +30,15 @@ export class WorkspaceLayoutComponent implements OnInit, OnDestroy {
   constructor(
     private layoutService: LayoutService,
     private navigationService: NavigationService,
-    private authService: AuthService
+    private authService: AuthService,
+    private themeService: ThemeService,
+    private mockDataService: MockDataService
   ) {}
 
   ngOnInit(): void {
+    this.setupTheme();
     this.initializeLayout();
-    this.subscribeToLayoutChanges();
+    this.subscribeToServices();
   }
 
   ngOnDestroy(): void {
@@ -37,9 +47,17 @@ export class WorkspaceLayoutComponent implements OnInit, OnDestroy {
   }
 
   /**
+   * Setup theme for workspace portal
+   */
+  private setupTheme(): void {
+    this.themeService.setTheme('workspace');
+  }
+
+  /**
    * Initialize layout state
    */
   private initializeLayout(): void {
+    this.initializeMockUser();
     this.currentUser = this.authService.getCurrentUser();
     this.sidebarCollapsed = this.layoutService.getSidebarState();
     this.isMobile = this.layoutService.isMobile();
@@ -47,9 +65,17 @@ export class WorkspaceLayoutComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Subscribe to layout changes
+   * Initialize mock user for development
    */
-  private subscribeToLayoutChanges(): void {
+  private initializeMockUser(): void {
+    const mockUser = this.mockDataService.getUserByRole(UserRole.PLATFORM_USER);
+    this.authService.setCurrentUser(mockUser);
+  }
+
+  /**
+   * Subscribe to services
+   */
+  private subscribeToServices(): void {
     // Subscribe to sidebar state changes
     this.layoutService.sidebarCollapsed$
       .pipe(takeUntil(this.destroy$))
@@ -76,6 +102,13 @@ export class WorkspaceLayoutComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(user => {
         this.currentUser = user;
+      });
+
+    // Subscribe to theme changes
+    this.themeService.currentTheme$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(theme => {
+        // Handle theme changes if needed
       });
   }
 
@@ -119,5 +152,26 @@ export class WorkspaceLayoutComponent implements OnInit, OnDestroy {
    */
   shouldOverlaySidebar(): boolean {
     return this.layoutService.shouldOverlaySidebar();
+  }
+
+  /**
+   * Get sidebar classes
+   */
+  getSidebarClasses(): string {
+    return this.sidebarCollapsed ? 'workspace-sidebar-collapsed' : 'workspace-sidebar-expanded';
+  }
+
+  /**
+   * Get main content classes
+   */
+  getMainContentClasses(): string {
+    return this.sidebarCollapsed ? 'workspace-main-collapsed' : 'workspace-main-expanded';
+  }
+
+  /**
+   * Get theme classes
+   */
+  getThemeClasses(): string {
+    return 'theme-workspace';
   }
 }

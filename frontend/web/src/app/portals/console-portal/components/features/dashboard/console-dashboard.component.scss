@@ -1,0 +1,27 @@
+/* Console Dashboard Styles */
+.console-dashboard {
+  .stat-card {
+    transition: transform 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .activity-item {
+    transition: background-color 0.2s ease-in-out;
+    
+    &:hover {
+      @apply bg-gray-50;
+    }
+  }
+
+  .action-card {
+    transition: all 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  }
+}

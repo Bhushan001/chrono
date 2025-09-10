@@ -1,33 +1,49 @@
+/* Console Layout Styles */
 .console-layout {
-  // Console-specific layout styles
-  .sidebar {
-    @apply bg-white border-r border-gray-200;
+  .console-sidebar-container {
+    @apply bg-white border-r border-gray-200 shadow-sm;
+    transition: width 0.3s ease-in-out;
     
-    // Console branding
-    .logo-section {
-      @apply bg-gradient-to-r from-green-600 to-green-700;
+    &.collapsed {
+      width: 4rem !important;
+    }
+    
+    &.mobile-open {
+      @apply shadow-lg;
     }
   }
 
-  .navbar {
+  .console-navbar-container {
+    @apply bg-white border-b border-gray-200 shadow-sm;
+  }
+
+  .breadcrumbs-container {
     @apply bg-white border-b border-gray-200;
+  }
+
+  .main-content-wrapper {
+    @apply bg-gray-50 min-h-screen;
+    transition: margin-left 0.3s ease-in-out;
     
-    // Console navbar specific styles
-    .navbar-brand {
-      @apply text-green-600 font-bold;
+    &.desktop {
+      margin-left: 16rem;
+      
+      &.collapsed {
+        margin-left: 4rem;
+      }
+    }
+    
+    &.mobile {
+      margin-left: 0;
     }
   }
 
-  .breadcrumbs {
-    @apply bg-gray-50 border-b border-gray-200;
-  }
-
-  .main-content {
-    @apply bg-gray-50;
+  .page-content {
+    @apply p-6;
   }
 }
 
-// Console-specific color scheme
+/* Console-specific color scheme */
 :host {
   --console-primary: #059669;
   --console-primary-dark: #047857;
@@ -35,23 +51,36 @@
   --console-accent: #10b981;
 }
 
-// Dark mode support for console
-@media (prefers-color-scheme: dark) {
+/* Theme-specific styles */
+.theme-console {
+  .console-sidebar-container {
+    .logo-section {
+      @apply bg-gradient-to-r from-green-600 to-green-700;
+    }
+  }
+
+  .console-navbar-container {
+    .navbar-brand {
+      @apply text-green-600 font-bold;
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
   .console-layout {
-    .sidebar {
-      @apply bg-gray-800 border-gray-700;
+    .main-content-wrapper {
+      &.desktop {
+        margin-left: 0;
+      }
     }
+  }
+}
 
-    .navbar {
-      @apply bg-gray-800 border-gray-700;
-    }
-
-    .breadcrumbs {
-      @apply bg-gray-900 border-gray-700;
-    }
-
-    .main-content {
-      @apply bg-gray-900;
+@media (max-width: 768px) {
+  .console-layout {
+    .page-content {
+      @apply p-4;
     }
   }
 }

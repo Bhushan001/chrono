@@ -1,0 +1,76 @@
+<div class="workspace-page">
+  <!-- Page Header -->
+  <div class="workspace-page-header">
+    <h1 class="workspace-page-title">Workspace Dashboard</h1>
+    <p class="workspace-page-subtitle">Monitor your data processing workflows and analytics</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="workspace-grid-4 mb-8">
+    <div 
+      *ngFor="let stat of stats" 
+      class="workspace-card">
+      <div class="workspace-card-body">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600">{{ stat.title }}</p>
+            <p class="text-2xl font-bold text-gray-900 mt-1">{{ stat.value }}</p>
+            <p [class]="getChangeClasses(stat.changeType)" class="mt-1">
+              {{ stat.change }} from last month
+            </p>
+          </div>
+          <div [class]="getStatIconClasses(stat)">
+            <i [class]="stat.icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="workspace-grid-2 gap-8">
+    <!-- Recent Activities -->
+    <div class="workspace-card">
+      <div class="workspace-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Recent Activities</h3>
+      </div>
+      <div class="workspace-card-body">
+        <div class="space-y-4">
+          <div 
+            *ngFor="let activity of recentActivities" 
+            class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+            <div [class]="getActivityIconClasses(activity)">
+              <i class="fas fa-circle text-xs"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-gray-900">{{ activity.message }}</p>
+              <p class="text-xs text-gray-500 mt-1">{{ activity.timestamp }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="workspace-card">
+      <div class="workspace-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Quick Actions</h3>
+      </div>
+      <div class="workspace-card-body">
+        <div class="workspace-grid-2 gap-4">
+          <a 
+            *ngFor="let action of quickActions" 
+            [routerLink]="action.route"
+            [class]="getQuickActionClasses(action)"
+            class="block text-center">
+            <div class="mb-3">
+              <i [class]="action.icon + ' text-2xl text-' + action.color + '-600'"></i>
+            </div>
+            <h4 class="text-sm font-medium text-gray-900 mb-1">{{ action.title }}</h4>
+            <p class="text-xs text-gray-500">{{ action.description }}</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

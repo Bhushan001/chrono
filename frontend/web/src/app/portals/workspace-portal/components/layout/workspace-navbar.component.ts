@@ -1,11 +1,13 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { User } from '../../../../shared/interfaces/user.interface';
 
 @Component({
   selector: 'app-workspace-navbar',
   templateUrl: './workspace-navbar.component.html',
   styleUrls: ['./workspace-navbar.component.scss'],
-  standalone: false
+  standalone: true,
+  imports: [CommonModule]
 })
 export class WorkspaceNavbarComponent {
   @Input() user: User | null = null;
@@ -47,6 +49,7 @@ export class WorkspaceNavbarComponent {
   /**
    * Close dropdowns when clicking outside
    */
+  @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event): void {
     const target = event.target as HTMLElement;
     

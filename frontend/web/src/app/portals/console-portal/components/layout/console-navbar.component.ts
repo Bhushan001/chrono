@@ -1,11 +1,13 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { User } from '../../../../shared/interfaces/user.interface';
 
 @Component({
   selector: 'app-console-navbar',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './console-navbar.component.html',
-  styleUrls: ['./console-navbar.component.scss'],
-  standalone: false
+  styleUrls: ['./console-navbar.component.scss']
 })
 export class ConsoleNavbarComponent {
   @Input() user: User | null = null;
@@ -47,6 +49,7 @@ export class ConsoleNavbarComponent {
   /**
    * Close dropdowns when clicking outside
    */
+  @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event): void {
     const target = event.target as HTMLElement;
     

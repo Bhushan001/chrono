@@ -2,45 +2,16 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { RoleGuard } from '../../shared/guards/role.guard';
 import { UserRole } from '../../shared/interfaces/user.interface';
+
+// Layout component
 import { WorkspaceLayoutComponent } from './components/layout/workspace-layout.component';
 
-// Placeholder components - will be replaced with actual components in Phase 4C
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-workspace-dashboard',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Workspace Dashboard</h1><p class="text-gray-600 mt-2">User workspace dashboard - Coming Soon</p></div>',
-  standalone: false
-})
-class WorkspaceDashboardComponent {}
-
-@Component({
-  selector: 'app-workspace-mapping',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Data Mapping</h1><p class="text-gray-600 mt-2">Execute data mapping operations - Coming Soon</p></div>',
-  standalone: false
-})
-class WorkspaceMappingComponent {}
-
-@Component({
-  selector: 'app-workspace-workflows',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Workflow Execution</h1><p class="text-gray-600 mt-2">Execute workflow operations - Coming Soon</p></div>',
-  standalone: false
-})
-class WorkspaceWorkflowsComponent {}
-
-@Component({
-  selector: 'app-workspace-processing',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Data Processing</h1><p class="text-gray-600 mt-2">Process data through ETL operations - Coming Soon</p></div>',
-  standalone: false
-})
-class WorkspaceProcessingComponent {}
-
-@Component({
-  selector: 'app-workspace-reports',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Reports</h1><p class="text-gray-600 mt-2">View reports and analytics - Coming Soon</p></div>',
-  standalone: false
-})
-class WorkspaceReportsComponent {}
+// Feature components
+import { WorkspaceDashboardComponent } from './components/features/dashboard/workspace-dashboard.component';
+import { WorkspaceAnalyticsComponent } from './components/features/analytics/workspace-analytics.component';
+import { WorkspaceEtlComponent } from './components/features/etl/workspace-etl.component';
+import { WorkspaceMappingComponent } from './components/features/mapping/workspace-mapping.component';
+import { WorkspaceOrchestrationComponent } from './components/features/orchestration/workspace-orchestration.component';
 
 const routes: Routes = [
   {
@@ -73,27 +44,27 @@ const routes: Routes = [
         }
       },
       {
-        path: 'workflows',
-        component: WorkspaceWorkflowsComponent,
+        path: 'analytics',
+        component: WorkspaceAnalyticsComponent,
         data: { 
-          title: 'Workflow Execution',
-          breadcrumb: 'Workflows'
+          title: 'Analytics',
+          breadcrumb: 'Analytics'
         }
       },
       {
-        path: 'processing',
-        component: WorkspaceProcessingComponent,
+        path: 'etl',
+        component: WorkspaceEtlComponent,
         data: { 
-          title: 'Data Processing',
-          breadcrumb: 'Processing'
+          title: 'ETL Processes',
+          breadcrumb: 'ETL'
         }
       },
       {
-        path: 'reports',
-        component: WorkspaceReportsComponent,
+        path: 'orchestration',
+        component: WorkspaceOrchestrationComponent,
         data: { 
-          title: 'Reports',
-          breadcrumb: 'Reports'
+          title: 'Workflow Orchestration',
+          breadcrumb: 'Orchestration'
         }
       }
     ]

@@ -1,0 +1,110 @@
+<div class="workspace-page">
+  <!-- Page Header -->
+  <div class="workspace-page-header">
+    <h1 class="workspace-page-title">Analytics Dashboard</h1>
+    <p class="workspace-page-subtitle">Comprehensive insights into your data processing performance</p>
+  </div>
+
+  <!-- Metrics Grid -->
+  <div class="workspace-grid-4 mb-8">
+    <div 
+      *ngFor="let metric of metrics" 
+      class="workspace-card">
+      <div class="workspace-card-body">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-600">{{ metric.title }}</p>
+            <p class="text-2xl font-bold text-gray-900 mt-1">{{ metric.value }}</p>
+            <div [class]="getTrendClasses(metric.trendType)" class="mt-2">
+              <i [class]="getTrendIcon(metric.trendType)" class="mr-1"></i>
+              {{ metric.trend }}
+            </div>
+          </div>
+          <div [class]="getMetricIconClasses(metric)">
+            <i [class]="metric.icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="workspace-grid-2 gap-8">
+    <!-- Processing Distribution -->
+    <div class="workspace-card">
+      <div class="workspace-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Processing Distribution</h3>
+        <p class="text-sm text-gray-500">Time spent on different processing stages</p>
+      </div>
+      <div class="workspace-card-body">
+        <div class="space-y-4">
+          <div 
+            *ngFor="let item of processingData" 
+            class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div [class]="'w-3 h-3 rounded-full bg-' + item.color + '-500'"></div>
+              <span class="text-sm font-medium text-gray-700">{{ item.label }}</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <div class="w-32 bg-gray-200 rounded-full h-2">
+                <div 
+                  [class]="getChartBarColor(item.color)"
+                  class="h-2 rounded-full transition-all duration-500"
+                  [style.width.%]="item.value">
+                </div>
+              </div>
+              <span class="text-sm font-medium text-gray-900 w-8">{{ item.value }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workflow Status -->
+    <div class="workspace-card">
+      <div class="workspace-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Workflow Status</h3>
+        <p class="text-sm text-gray-500">Current status of all workflows</p>
+      </div>
+      <div class="workspace-card-body">
+        <div class="space-y-4">
+          <div 
+            *ngFor="let item of workflowData" 
+            class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div [class]="'w-3 h-3 rounded-full bg-' + item.color + '-500'"></div>
+              <span class="text-sm font-medium text-gray-700">{{ item.label }}</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <div class="w-32 bg-gray-200 rounded-full h-2">
+                <div 
+                  [class]="getChartBarColor(item.color)"
+                  class="h-2 rounded-full transition-all duration-500"
+                  [style.width.%]="item.value">
+                </div>
+              </div>
+              <span class="text-sm font-medium text-gray-900 w-8">{{ item.value }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance Trends -->
+  <div class="workspace-card mt-8">
+    <div class="workspace-card-header">
+      <h3 class="text-lg font-medium text-gray-900">Performance Trends</h3>
+      <p class="text-sm text-gray-500">Processing performance over the last 30 days</p>
+    </div>
+    <div class="workspace-card-body">
+      <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+        <div class="text-center">
+          <i class="fas fa-chart-line text-4xl text-gray-400 mb-4"></i>
+          <p class="text-gray-500">Chart visualization would be implemented here</p>
+          <p class="text-sm text-gray-400">Integration with charting library (Chart.js, D3.js, etc.)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

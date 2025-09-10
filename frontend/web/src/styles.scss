@@ -1,5 +1,7 @@
-/* Hub Portal Standardized Styles */
+/* Portal Standardized Styles */
 @use './app/portals/hub-portal/hub-portal-styles.scss';
+@use './app/portals/console-portal/console-portal-styles.scss';
+@use './app/portals/workspace-portal/workspace-portal-styles.scss';
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');

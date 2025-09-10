@@ -1,13 +1,7 @@
-<app-base-layout
-  [showSidebar]="true"
-  [showNavbar]="true"
-  [showBreadcrumbs]="true"
-  [showFooter]="false"
-  [sidebarCollapsed]="sidebarCollapsed"
-  customClass="workspace-layout">
-  
-  <!-- Sidebar Content -->
-  <div slot="sidebar">
+<!-- Workspace Portal Layout -->
+<div class="workspace-layout h-screen flex" [class]="getThemeClasses()">
+  <!-- Sidebar -->
+  <div class="workspace-sidebar-container" [class]="getSidebarClasses()">
     <app-workspace-sidebar
       [collapsed]="sidebarCollapsed"
       [isMobile]="isMobile"
@@ -15,49 +9,54 @@
     </app-workspace-sidebar>
   </div>
 
-  <!-- Navbar Content -->
-  <div slot="navbar">
-    <app-workspace-navbar
-      [user]="currentUser"
-      [sidebarCollapsed]="sidebarCollapsed"
-      (toggleSidebar)="onToggleSidebar()"
-      (logout)="onLogout()">
-    </app-workspace-navbar>
-  </div>
+  <!-- Main Content Area -->
+  <div class="workspace-main-container flex-1 flex flex-col" [class]="getMainContentClasses()">
+    <!-- Navbar -->
+    <div class="workspace-navbar-container">
+      <app-workspace-navbar
+        [user]="currentUser"
+        [sidebarCollapsed]="sidebarCollapsed"
+        (toggleSidebar)="onToggleSidebar()"
+        (logout)="onLogout()">
+      </app-workspace-navbar>
+    </div>
 
-  <!-- Breadcrumbs Content -->
-  <div slot="breadcrumbs">
-    <nav class="flex" aria-label="Breadcrumb">
-      <ol class="flex items-center space-x-2">
-        <li *ngFor="let breadcrumb of breadcrumbs; let last = last" class="flex items-center">
-          <ng-container *ngIf="!last">
-            <a 
-              *ngIf="breadcrumb.route" 
-              [routerLink]="breadcrumb.route"
-              class="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
-              <i *ngIf="breadcrumb.icon" [class]="breadcrumb.icon + ' mr-1'"></i>
-              {{ breadcrumb.label }}
-            </a>
-            <span 
-              *ngIf="!breadcrumb.route"
-              class="text-sm font-medium text-gray-500">
-              <i *ngIf="breadcrumb.icon" [class]="breadcrumb.icon + ' mr-1'"></i>
-              {{ breadcrumb.label }}
-            </span>
-            <i class="fas fa-chevron-right text-gray-400 mx-2 text-xs"></i>
-          </ng-container>
-          <ng-container *ngIf="last">
-            <span class="text-sm font-medium text-gray-900">
-              {{ breadcrumb.label }}
-            </span>
-          </ng-container>
-        </li>
-      </ol>
-    </nav>
-  </div>
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs-container bg-white border-b border-gray-200 px-6 py-3">
+      <nav class="flex" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-sm">
+          <li *ngFor="let breadcrumb of breadcrumbs; let last = last" class="flex items-center">
+            <ng-container *ngIf="!last">
+              <a 
+                *ngIf="breadcrumb.route" 
+                [routerLink]="breadcrumb.route"
+                class="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+                <i *ngIf="breadcrumb.icon" [class]="breadcrumb.icon + ' mr-1'"></i>
+                {{ breadcrumb.label }}
+              </a>
+              <span 
+                *ngIf="!breadcrumb.route"
+                class="text-sm font-medium text-gray-500">
+                <i *ngIf="breadcrumb.icon" [class]="breadcrumb.icon + ' mr-1'"></i>
+                {{ breadcrumb.label }}
+              </span>
+              <i class="fas fa-chevron-right text-gray-400 mx-2 text-xs"></i>
+            </ng-container>
+            <ng-container *ngIf="last">
+              <span class="text-sm font-medium text-gray-900">
+                {{ breadcrumb.label }}
+              </span>
+            </ng-container>
+          </li>
+        </ol>
+      </nav>
+    </div>
 
-  <!-- Main Content -->
-  <div slot="main">
-    <router-outlet></router-outlet>
+    <!-- Page Content -->
+    <div class="main-content-wrapper flex-1 overflow-auto">
+      <div class="page-content p-6">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
   </div>
-</app-base-layout>
+</div>

@@ -1,0 +1,154 @@
+<div class="workspace-page">
+  <!-- Page Header -->
+  <div class="workspace-page-header">
+    <h1 class="workspace-page-title">Workflow Orchestration</h1>
+    <p class="workspace-page-subtitle">Manage and monitor your data processing workflow orchestrations</p>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="workspace-action-bar">
+    <div class="workspace-action-bar-content">
+      <div class="workspace-action-bar-left">
+        <button class="workspace-btn-primary">
+          <i class="fas fa-plus mr-2"></i>
+          Create Orchestration
+        </button>
+        <button class="workspace-btn-secondary">
+          <i class="fas fa-calendar mr-2"></i>
+          Schedule Manager
+        </button>
+      </div>
+      <div class="workspace-action-bar-right">
+        <div class="search-container">
+          <div class="search-input-wrapper relative">
+            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input
+              type="text"
+              placeholder="Search orchestrations..."
+              class="pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orchestrations Grid -->
+  <div class="workspace-grid-2 gap-6">
+    <div 
+      *ngFor="let orchestration of orchestrations" 
+      class="workspace-card cursor-pointer hover:shadow-md transition-shadow"
+      [class.ring-2]="selectedOrchestration?.id === orchestration.id"
+      [class.ring-purple-500]="selectedOrchestration?.id === orchestration.id"
+      (click)="selectOrchestration(orchestration)">
+      
+      <div class="workspace-card-body">
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex-1">
+            <h3 class="text-lg font-medium text-gray-900 mb-1">{{ orchestration.name }}</h3>
+            <p class="text-sm text-gray-600 mb-3">{{ orchestration.description }}</p>
+            <div class="flex items-center space-x-2">
+              <span [class]="getStatusClasses(orchestration.status)">
+                {{ orchestration.status | titlecase }}
+              </span>
+              <span [class]="getSuccessRateClasses(orchestration.successRate)" class="text-sm font-medium">
+                {{ orchestration.successRate }}% success
+              </span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <button 
+              *ngIf="orchestration.status === 'paused'"
+              (click)="startOrchestration(orchestration); $event.stopPropagation()"
+              class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors">
+              <i class="fas fa-play"></i>
+            </button>
+            <button 
+              *ngIf="orchestration.status === 'running'"
+              (click)="pauseOrchestration(orchestration); $event.stopPropagation()"
+              class="p-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors">
+              <i class="fas fa-pause"></i>
+            </button>
+            <button 
+              *ngIf="orchestration.status === 'running'"
+              (click)="stopOrchestration(orchestration); $event.stopPropagation()"
+              class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+              <i class="fas fa-stop"></i>
+            </button>
+            <button 
+              *ngIf="orchestration.status === 'failed'"
+              (click)="retryOrchestration(orchestration); $event.stopPropagation()"
+              class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Orchestration Info -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-gray-500">Schedule</span>
+            <span class="font-medium text-gray-900">{{ orchestration.schedule }}</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-gray-500">Steps</span>
+            <span class="font-medium text-gray-900">{{ orchestration.steps }}</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-gray-500">Last Run</span>
+            <span class="font-medium text-gray-900">{{ orchestration.lastRun }}</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-gray-500">Next Run</span>
+            <span class="font-medium text-gray-900">{{ orchestration.nextRun }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orchestration Steps Detail -->
+  <div *ngIf="selectedOrchestration" class="workspace-card mt-8">
+    <div class="workspace-card-header">
+      <h3 class="text-lg font-medium text-gray-900">Workflow Steps - {{ selectedOrchestration.name }}</h3>
+      <p class="text-sm text-gray-500">Detailed view of orchestration steps and dependencies</p>
+    </div>
+    <div class="workspace-card-body">
+      <div class="space-y-4">
+        <div 
+          *ngFor="let step of orchestrationSteps; let i = index" 
+          class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg">
+          
+          <!-- Step Number and Status -->
+          <div class="flex items-center space-x-3">
+            <div [class]="getStepStatusClasses(step.status)">
+              <i [class]="getStepStatusIcon(step.status)"></i>
+            </div>
+            <div class="text-sm font-medium text-gray-500">Step {{ i + 1 }}</div>
+          </div>
+
+          <!-- Step Info -->
+          <div class="flex-1">
+            <div class="flex items-center space-x-3 mb-2">
+              <h4 class="font-medium text-gray-900">{{ step.name }}</h4>
+              <span [class]="getStepTypeClasses(step.type)">
+                {{ step.type | titlecase }}
+              </span>
+            </div>
+            <div class="flex items-center space-x-4 text-sm text-gray-500">
+              <span><i class="fas fa-clock mr-1"></i>{{ step.duration }}</span>
+              <span *ngIf="step.dependencies.length > 0">
+                <i class="fas fa-link mr-1"></i>Depends on: {{ step.dependencies.join(', ') }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Step Status -->
+          <span [class]="getStatusClasses(step.status)">
+            {{ step.status | titlecase }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

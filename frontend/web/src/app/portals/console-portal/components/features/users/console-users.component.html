@@ -1,0 +1,131 @@
+<div class="console-page">
+  <!-- Page Header -->
+  <div class="console-page-header">
+    <h1 class="console-page-title">User Management</h1>
+    <p class="console-page-subtitle">Manage users within your tenant organization</p>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="console-action-bar">
+    <div class="console-action-bar-content">
+      <div class="console-action-bar-left">
+        <!-- Search -->
+        <div class="search-container">
+          <div class="search-input-wrapper relative">
+            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input 
+              type="text" 
+              placeholder="Search users..."
+              class="pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+              [(ngModel)]="searchTerm">
+          </div>
+        </div>
+
+        <!-- Role Filter -->
+        <select 
+          class="console-select-field w-40"
+          [(ngModel)]="selectedRole">
+          <option value="">All Roles</option>
+          <option value="TENANT_USER">User</option>
+          <option value="TENANT_ADMIN">Admin</option>
+        </select>
+
+        <!-- Status Filter -->
+        <select 
+          class="console-select-field w-40"
+          [(ngModel)]="selectedStatus">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="console-action-bar-right">
+        <button 
+          class="console-btn console-btn-primary"
+          (click)="onAddUser()">
+          <i class="fas fa-plus mr-2"></i>
+          Add User
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="console-table">
+    <div class="console-table-header">
+      <div class="grid grid-cols-6 gap-4 text-xs font-medium text-gray-500 uppercase tracking-wider">
+        <div>User</div>
+        <div>Email</div>
+        <div>Role</div>
+        <div>Status</div>
+        <div>Last Login</div>
+        <div>Actions</div>
+      </div>
+    </div>
+    <div class="console-table-body">
+      <div 
+        *ngFor="let user of getFilteredUsers()" 
+        class="console-table-row">
+        <div class="grid grid-cols-6 gap-4 console-table-cell">
+          <!-- User Info -->
+          <div class="flex items-center">
+            <div class="flex-shrink-0 h-10 w-10">
+              <div class="h-10 w-10 rounded-full bg-green-600 flex items-center justify-center">
+                <span class="text-sm font-medium text-white">{{ getUserInitials(user.name) }}</span>
+              </div>
+            </div>
+            <div class="ml-4">
+              <div class="text-sm font-medium text-gray-900">{{ user.name }}</div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="text-sm text-gray-900">{{ user.email }}</div>
+
+          <!-- Role -->
+          <div class="text-sm text-gray-900">{{ getRoleDisplay(user.role) }}</div>
+
+          <!-- Status -->
+          <div>
+            <span 
+              class="console-badge"
+              [class]="getStatusBadgeClasses(user.status)">
+              {{ user.status | titlecase }}
+            </span>
+          </div>
+
+          <!-- Last Login -->
+          <div class="text-sm text-gray-500">{{ user.lastLogin }}</div>
+
+          <!-- Actions -->
+          <div class="flex items-center space-x-2">
+            <button 
+              class="text-blue-600 hover:text-blue-900 text-sm"
+              (click)="onEditUser(user)">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button 
+              class="text-green-600 hover:text-green-900 text-sm"
+              (click)="onToggleUserStatus(user)">
+              <i class="fas fa-toggle-on" *ngIf="user.status === 'active'"></i>
+              <i class="fas fa-toggle-off" *ngIf="user.status === 'inactive'"></i>
+            </button>
+            <button 
+              class="text-red-600 hover:text-red-900 text-sm"
+              (click)="onDeleteUser(user)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="getFilteredUsers().length === 0" class="text-center py-12">
+    <i class="fas fa-users text-gray-400 text-4xl mb-4"></i>
+    <h3 class="text-lg font-medium text-gray-900 mb-2">No users found</h3>
+    <p class="text-gray-500">Try adjusting your search or filter criteria.</p>
+  </div>
+</div>

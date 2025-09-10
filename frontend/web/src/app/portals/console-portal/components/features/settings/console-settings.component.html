@@ -1,0 +1,150 @@
+<div class="console-page">
+  <!-- Page Header -->
+  <div class="console-page-header">
+    <h1 class="console-page-title">Tenant Settings</h1>
+    <p class="console-page-subtitle">Configure tenant-specific settings</p>
+  </div>
+
+  <!-- Settings Form -->
+  <div class="console-grid-2 gap-8">
+    <!-- General Settings -->
+    <div class="console-card">
+      <div class="console-card-header">
+        <h3 class="text-lg font-medium text-gray-900">General Settings</h3>
+      </div>
+      <div class="console-card-body">
+        <div class="space-y-6">
+          <div class="console-form-group">
+            <label class="console-form-label">Tenant Name</label>
+            <input 
+              type="text" 
+              class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+              [(ngModel)]="settings.tenantName">
+          </div>
+          
+          <div class="console-form-group">
+            <label class="console-form-label">Tenant Code</label>
+            <input 
+              type="text" 
+              class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+              [(ngModel)]="settings.tenantCode">
+          </div>
+          
+          <div class="console-form-group">
+            <label class="console-form-label">Timezone</label>
+            <select class="console-form-select" [(ngModel)]="settings.timezone">
+              <option value="America/New_York">Eastern Time</option>
+              <option value="America/Chicago">Central Time</option>
+              <option value="America/Denver">Mountain Time</option>
+              <option value="America/Los_Angeles">Pacific Time</option>
+            </select>
+          </div>
+          
+          <div class="console-form-group">
+            <label class="console-form-label">Date Format</label>
+            <select class="console-form-select" [(ngModel)]="settings.dateFormat">
+              <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+              <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Settings -->
+    <div class="console-card">
+      <div class="console-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Notification Settings</h3>
+      </div>
+      <div class="console-card-body">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-700">Email Notifications</label>
+              <p class="text-xs text-gray-500">Receive notifications via email</p>
+            </div>
+            <input 
+              type="checkbox" 
+              class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+              [(ngModel)]="settings.notifications.email">
+          </div>
+          
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-700">SMS Notifications</label>
+              <p class="text-xs text-gray-500">Receive notifications via SMS</p>
+            </div>
+            <input 
+              type="checkbox" 
+              class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+              [(ngModel)]="settings.notifications.sms">
+          </div>
+          
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-700">Push Notifications</label>
+              <p class="text-xs text-gray-500">Receive push notifications</p>
+            </div>
+            <input 
+              type="checkbox" 
+              class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+              [(ngModel)]="settings.notifications.push">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Settings -->
+    <div class="console-card">
+      <div class="console-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Security Settings</h3>
+      </div>
+      <div class="console-card-body">
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-700">Two-Factor Authentication</label>
+              <p class="text-xs text-gray-500">Require 2FA for all users</p>
+            </div>
+            <input 
+              type="checkbox" 
+              class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+              [(ngModel)]="settings.security.twoFactor">
+          </div>
+          
+          <div class="console-form-group">
+            <label class="console-form-label">Session Timeout (minutes)</label>
+            <input 
+              type="number" 
+              class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+              [(ngModel)]="settings.security.sessionTimeout">
+          </div>
+          
+          <div class="console-form-group">
+            <label class="console-form-label">Password Policy</label>
+            <select class="console-form-select" [(ngModel)]="settings.security.passwordPolicy">
+              <option value="basic">Basic</option>
+              <option value="strong">Strong</option>
+              <option value="very-strong">Very Strong</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="mt-8 flex justify-end space-x-4">
+    <button 
+      class="console-btn console-btn-secondary"
+      (click)="onResetSettings()">
+      Reset
+    </button>
+    <button 
+      class="console-btn console-btn-primary"
+      (click)="onSaveSettings()">
+      Save Settings
+    </button>
+  </div>
+</div>

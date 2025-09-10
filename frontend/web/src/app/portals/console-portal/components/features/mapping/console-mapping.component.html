@@ -1,0 +1,60 @@
+<div class="console-page">
+  <!-- Page Header -->
+  <div class="console-page-header">
+    <h1 class="console-page-title">Mapping Configuration</h1>
+    <p class="console-page-subtitle">Configure data mapping for your tenant</p>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="console-action-bar">
+    <div class="console-action-bar-content">
+      <div class="console-action-bar-left">
+        <button class="console-btn console-btn-primary">
+          <i class="fas fa-plus mr-2"></i>
+          Create Mapping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mappings Grid -->
+  <div class="console-grid-2 gap-6">
+    <div 
+      *ngFor="let mapping of mappings" 
+      class="console-card">
+      <div class="console-card-body">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-medium text-gray-900">{{ mapping.name }}</h3>
+            <p class="text-sm text-gray-600 mt-1">{{ mapping.description }}</p>
+          </div>
+          <span 
+            class="console-badge"
+            [class]="getStatusBadgeClasses(mapping.status)">
+            {{ mapping.status | titlecase }}
+          </span>
+        </div>
+        
+        <div class="flex items-center justify-between text-sm text-gray-500">
+          <span>Version: {{ mapping.version }}</span>
+          <span>Modified: {{ mapping.lastModified }}</span>
+        </div>
+        
+        <div class="mt-4 flex space-x-2">
+          <button class="console-btn console-btn-sm console-btn-primary">
+            <i class="fas fa-edit mr-1"></i>
+            Edit
+          </button>
+          <button class="console-btn console-btn-sm console-btn-secondary">
+            <i class="fas fa-copy mr-1"></i>
+            Duplicate
+          </button>
+          <button class="console-btn console-btn-sm console-btn-danger">
+            <i class="fas fa-trash mr-1"></i>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

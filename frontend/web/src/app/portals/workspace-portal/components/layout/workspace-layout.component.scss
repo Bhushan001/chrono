@@ -1,57 +1,71 @@
+/* Workspace Layout Styles */
 .workspace-layout {
-  // Workspace-specific layout styles
-  .sidebar {
-    @apply bg-white border-r border-gray-200;
-    
-    // Workspace branding
-    .logo-section {
-      @apply bg-gradient-to-r from-purple-600 to-purple-700;
-    }
-  }
-
-  .navbar {
-    @apply bg-white border-b border-gray-200;
-    
-    // Workspace navbar specific styles
-    .navbar-brand {
-      @apply text-purple-600 font-bold;
-    }
-  }
-
-  .breadcrumbs {
-    @apply bg-gray-50 border-b border-gray-200;
-  }
-
-  .main-content {
-    @apply bg-gray-50;
-  }
+  background-color: #f9fafb;
 }
 
-// Workspace-specific color scheme
-:host {
+.workspace-sidebar-container {
+  width: 16rem;
+  transition: width 0.3s ease;
+  z-index: 1000;
+}
+
+.workspace-sidebar-collapsed {
+  width: 4rem;
+}
+
+.workspace-main-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.workspace-main-expanded {
+  margin-left: 0;
+}
+
+.workspace-main-collapsed {
+  margin-left: 0;
+}
+
+.workspace-navbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.breadcrumbs-container {
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.main-content-wrapper {
+  background-color: #f9fafb;
+  min-height: calc(100vh - 8rem);
+}
+
+.page-content {
+  background-color: #f9fafb;
+}
+
+/* Workspace Theme Colors */
+.theme-workspace {
   --workspace-primary: #7c3aed;
   --workspace-primary-dark: #6d28d9;
-  --workspace-secondary: #64748b;
-  --workspace-accent: #a855f7;
+  --workspace-primary-light: #a78bfa;
+  --workspace-secondary: #f3f4f6;
+  --workspace-accent: #8b5cf6;
 }
 
-// Dark mode support for workspace
-@media (prefers-color-scheme: dark) {
-  .workspace-layout {
-    .sidebar {
-      @apply bg-gray-800 border-gray-700;
-    }
+/* Responsive Design */
+@media (max-width: 768px) {
+  .workspace-sidebar-container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+  }
 
-    .navbar {
-      @apply bg-gray-800 border-gray-700;
-    }
-
-    .breadcrumbs {
-      @apply bg-gray-900 border-gray-700;
-    }
-
-    .main-content {
-      @apply bg-gray-900;
-    }
+  .workspace-main-container {
+    margin-left: 0;
   }
 }

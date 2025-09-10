@@ -1,0 +1,79 @@
+<div class="console-page">
+  <!-- Page Header -->
+  <div class="console-page-header">
+    <h1 class="console-page-title">Console Dashboard</h1>
+    <p class="console-page-subtitle">Welcome to your tenant administration dashboard</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="console-grid-4 mb-8">
+    <div 
+      *ngFor="let stat of stats" 
+      [class]="getStatCardClasses(stat)">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600">{{ stat.title }}</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stat.value }}</p>
+        </div>
+        <div [class]="getStatIconClasses(stat)">
+          <i [class]="stat.icon"></i>
+        </div>
+      </div>
+      <div class="mt-4">
+        <span 
+          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+          [class]="getChangeClasses(stat.changeType)">
+          {{ stat.change }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="console-grid-2 gap-8">
+    <!-- Recent Activities -->
+    <div class="console-card">
+      <div class="console-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Recent Activities</h3>
+      </div>
+      <div class="console-card-body">
+        <div class="space-y-4">
+          <div 
+            *ngFor="let activity of recentActivities" 
+            class="flex items-start space-x-3">
+            <div [class]="getActivityIconClasses(activity)">
+              <i [class]="activity.icon"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-gray-900">{{ activity.message }}</p>
+              <p class="text-xs text-gray-500">{{ activity.time }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="console-card">
+      <div class="console-card-header">
+        <h3 class="text-lg font-medium text-gray-900">Quick Actions</h3>
+      </div>
+      <div class="console-card-body">
+        <div class="console-grid-2 gap-4">
+          <div 
+            *ngFor="let action of quickActions" 
+            [class]="getActionCardClasses(action)"
+            [routerLink]="action.route">
+            <div class="text-center">
+              <div [class]="getActionIconClasses(action)">
+                <i [class]="action.icon"></i>
+              </div>
+              <h4 class="text-sm font-medium text-gray-900 mb-1">{{ action.title }}</h4>
+              <p class="text-xs text-gray-600">{{ action.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

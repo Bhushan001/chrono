@@ -1,0 +1,300 @@
+/* Console Portal Standardized Styles */
+
+/* ===== FONT SIZES ===== */
+.console-button {
+  @apply text-sm font-medium;
+}
+
+.console-button-sm {
+  @apply text-xs font-medium;
+}
+
+.console-button-lg {
+  @apply text-base font-medium;
+}
+
+.console-input {
+  @apply text-sm;
+}
+
+.console-select {
+  @apply text-sm;
+}
+
+.console-label {
+  @apply text-xs font-semibold;
+}
+
+.console-text {
+  @apply text-sm;
+}
+
+.console-text-sm {
+  @apply text-xs;
+}
+
+.console-text-lg {
+  @apply text-base;
+}
+
+/* ===== BUTTON STYLES ===== */
+.console-btn {
+  @apply console-button px-4 py-2 rounded-lg border;
+}
+
+.console-btn-primary {
+  @apply console-btn bg-blue-600 text-white border-blue-600 hover:bg-blue-700 hover:border-blue-700;
+}
+
+.console-btn-secondary {
+  @apply console-btn bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200 hover:border-gray-400;
+}
+
+.console-btn-success {
+  @apply console-btn bg-green-600 text-white border-green-600 hover:bg-green-700 hover:border-green-700;
+}
+
+.console-btn-danger {
+  @apply console-btn bg-red-600 text-white border-red-600 hover:bg-red-700 hover:border-red-700;
+}
+
+.console-btn-warning {
+  @apply console-btn bg-yellow-600 text-white border-yellow-600 hover:bg-yellow-700 hover:border-yellow-700;
+}
+
+.console-btn-sm {
+  @apply console-button-sm px-3 py-1.5 rounded-md;
+}
+
+.console-btn-lg {
+  @apply console-button-lg px-6 py-3 rounded-lg;
+}
+
+/* ===== INPUT STYLES ===== */
+.console-input-field {
+  @apply console-input w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.console-select-field {
+  @apply console-select w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.console-search-input {
+  @apply console-input pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent;
+}
+
+.search-input {
+  @apply pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm;
+}
+
+/* ===== CARD STYLES ===== */
+.console-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.console-card-header {
+  @apply p-6 border-b border-gray-200;
+}
+
+.console-card-body {
+  @apply p-6;
+}
+
+.console-card-footer {
+  @apply p-6 border-t border-gray-200;
+}
+
+/* ===== PAGE LAYOUT ===== */
+.console-page {
+  @apply min-h-full;
+}
+
+.console-page-header {
+  @apply mb-6;
+}
+
+.console-page-title {
+  @apply text-2xl font-bold text-gray-900 mb-2;
+}
+
+.console-page-subtitle {
+  @apply text-sm text-gray-600;
+}
+
+.console-page-content {
+  @apply space-y-6;
+}
+
+/* ===== ACTION BAR ===== */
+.console-action-bar {
+  @apply console-card p-4 mb-6;
+}
+
+.console-action-bar-content {
+  @apply flex items-center justify-between;
+}
+
+.console-action-bar-left {
+  @apply flex items-center space-x-4;
+}
+
+.console-action-bar-right {
+  @apply flex items-center space-x-2;
+}
+
+/* ===== TABLE STYLES ===== */
+.console-table {
+  @apply console-card overflow-hidden;
+}
+
+.console-table-header {
+  @apply bg-gray-50 px-6 py-3 border-b border-gray-200;
+}
+
+.console-table-body {
+  @apply bg-white divide-y divide-gray-200;
+}
+
+.console-table-row {
+  @apply hover:bg-gray-50 transition-colors duration-150;
+}
+
+.console-table-cell {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+}
+
+.console-table-cell-secondary {
+  @apply px-6 py-4 text-sm text-gray-500;
+}
+
+/* ===== BADGE STYLES ===== */
+.console-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.console-badge-success {
+  @apply console-badge bg-green-100 text-green-800;
+}
+
+.console-badge-warning {
+  @apply console-badge bg-yellow-100 text-yellow-800;
+}
+
+.console-badge-danger {
+  @apply console-badge bg-red-100 text-red-800;
+}
+
+.console-badge-info {
+  @apply console-badge bg-blue-100 text-blue-800;
+}
+
+.console-badge-gray {
+  @apply console-badge bg-gray-100 text-gray-800;
+}
+
+/* ===== TAB STYLES ===== */
+.console-tabs {
+  @apply console-card;
+}
+
+.console-tab-nav {
+  @apply border-b border-gray-200;
+}
+
+.console-tab-list {
+  @apply -mb-px flex space-x-8 px-6;
+}
+
+.console-tab-button {
+  @apply text-xs font-semibold whitespace-nowrap py-3 px-1 border-b-2;
+}
+
+.console-tab-button-active {
+  @apply console-tab-button border-console-500 text-console-600;
+}
+
+.console-tab-button-inactive {
+  @apply console-tab-button border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300;
+}
+
+/* ===== FORM STYLES ===== */
+.console-form-group {
+  @apply space-y-2;
+}
+
+.console-form-label {
+  @apply console-label text-gray-700;
+}
+
+.console-form-input {
+  @apply console-input-field;
+}
+
+.console-form-select {
+  @apply console-select-field;
+}
+
+.console-form-textarea {
+  @apply console-input w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none;
+}
+
+/* ===== GRID LAYOUTS ===== */
+.console-grid-1 {
+  @apply grid grid-cols-1 gap-6;
+}
+
+.console-grid-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.console-grid-3 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.console-grid-4 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+/* ===== RESPONSIVE UTILITIES ===== */
+@media (max-width: 1024px) {
+  .console-action-bar-content {
+    @apply flex-col space-y-4;
+  }
+  
+  .console-action-bar-left {
+    @apply flex-wrap gap-3;
+  }
+  
+  .console-search-input {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .console-action-bar-content {
+    @apply flex-col space-y-4;
+  }
+  
+  .console-action-bar-left {
+    @apply w-full flex-col gap-3;
+  }
+  
+  .console-action-bar-right {
+    @apply w-full justify-stretch;
+  }
+  
+  .console-search-input {
+    @apply w-full;
+  }
+  
+  .console-select-field,
+  .console-input-field {
+    @apply w-full;
+  }
+  
+  .console-grid-2,
+  .console-grid-3,
+  .console-grid-4 {
+    @apply grid-cols-1;
+  }
+}

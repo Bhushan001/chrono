@@ -1,129 +1,138 @@
-<div class="console-navbar">
-  <div class="navbar-content">
+<div class="console-navbar bg-white border-b border-gray-200 shadow-sm">
+  <div class="navbar-content flex items-center justify-between h-16 px-6">
     <!-- Left Section -->
-    <div class="navbar-left">
+    <div class="flex items-center space-x-4">
       <!-- Sidebar Toggle -->
       <button 
-        class="sidebar-toggle"
+        class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
         (click)="onToggleSidebar()"
         aria-label="Toggle sidebar">
-        <i class="fas fa-bars text-gray-600 hover:text-gray-900"></i>
+        <i class="fas fa-bars text-lg"></i>
       </button>
 
       <!-- Page Title -->
-      <div class="page-title">
+      <div class="hidden sm:block">
         <h1 class="text-lg font-semibold text-gray-900">Console Dashboard</h1>
       </div>
     </div>
 
     <!-- Right Section -->
-    <div class="navbar-right">
+    <div class="flex items-center space-x-4">
       <!-- Search -->
-      <div class="search-container">
-        <div class="search-input-wrapper">
-          <i class="fas fa-search search-icon"></i>
-          <input 
-            type="text" 
+      <div class="search-container hidden md:block">
+        <div class="search-input-wrapper relative">
+          <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input
+            type="text"
             placeholder="Search..."
-            class="search-input">
+            class="pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+          />
         </div>
       </div>
 
       <!-- Notifications -->
-      <div class="notification-container">
+      <div class="relative notification-menu">
         <button 
-          class="notification-button"
+          class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors relative"
           (click)="onToggleNotifications()"
-          [class.active]="showNotifications"
+          [class.bg-gray-100]="showNotifications"
           aria-label="Notifications">
-          <i class="fas fa-bell"></i>
-          <span class="notification-badge">2</span>
+          <i class="fas fa-bell text-lg"></i>
+          <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">2</span>
         </button>
 
         <!-- Notification Dropdown -->
         <div 
-          class="notification-dropdown"
-          [class.show]="showNotifications">
-          <div class="dropdown-header">
-            <h3 class="text-sm font-medium text-gray-900">Notifications</h3>
-            <button class="mark-all-read">Mark all as read</button>
-          </div>
-          <div class="dropdown-content">
-            <div class="notification-item">
-              <div class="notification-icon">
-                <i class="fas fa-users text-green-500"></i>
-              </div>
-              <div class="notification-content">
-                <p class="notification-title">New user added to tenant</p>
-                <p class="notification-time">5 minutes ago</p>
-              </div>
-            </div>
-            <div class="notification-item">
-              <div class="notification-icon">
-                <i class="fas fa-cog text-blue-500"></i>
-              </div>
-              <div class="notification-content">
-                <p class="notification-title">Workflow configuration updated</p>
-                <p class="notification-time">1 hour ago</p>
-              </div>
+          class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50"
+          [class.hidden]="!showNotifications">
+          <div class="p-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-medium text-gray-900">Notifications</h3>
+              <button class="text-xs text-blue-600 hover:text-blue-800">Mark all as read</button>
             </div>
           </div>
-          <div class="dropdown-footer">
-            <a href="#" class="view-all-link">View all notifications</a>
+          <div class="max-h-64 overflow-y-auto">
+            <div class="p-4 border-b border-gray-100 hover:bg-gray-50">
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0">
+                  <i class="fas fa-users text-green-500"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900">New user added to tenant</p>
+                  <p class="text-xs text-gray-500">5 minutes ago</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 hover:bg-gray-50">
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0">
+                  <i class="fas fa-cog text-blue-500"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900">Workflow configuration updated</p>
+                  <p class="text-xs text-gray-500">1 hour ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 border-t border-gray-200">
+            <a href="#" class="text-sm text-blue-600 hover:text-blue-800">View all notifications</a>
           </div>
         </div>
       </div>
 
       <!-- User Menu -->
-      <div class="user-menu-container">
+      <div class="relative user-menu">
         <button 
-          class="user-menu-button"
+          class="flex items-center space-x-3 p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
           (click)="onToggleUserMenu()"
-          [class.active]="showUserMenu">
-          <div class="user-avatar">
-            <span class="avatar-text">{{ getUserInitials() }}</span>
+          [class.bg-gray-100]="showUserMenu">
+          <div class="flex-shrink-0">
+            <div class="h-8 w-8 rounded-full bg-green-600 flex items-center justify-center">
+              <span class="text-sm font-medium text-white">{{ getUserInitials() }}</span>
+            </div>
           </div>
-          <div class="user-info" *ngIf="!sidebarCollapsed">
-            <span class="user-name">{{ getUserDisplayName() }}</span>
-            <span class="user-role">{{ getUserRoleDisplay() }}</span>
+          <div class="hidden sm:block text-left">
+            <p class="text-sm font-medium text-gray-900">{{ getUserDisplayName() }}</p>
+            <p class="text-xs text-gray-500">{{ getUserRoleDisplay() }}</p>
           </div>
-          <i class="fas fa-chevron-down user-menu-arrow" *ngIf="!sidebarCollapsed"></i>
+          <i class="fas fa-chevron-down text-xs hidden sm:block"></i>
         </button>
 
         <!-- User Dropdown -->
         <div 
-          class="user-dropdown"
-          [class.show]="showUserMenu">
-          <div class="dropdown-header">
-            <div class="user-profile">
-              <div class="profile-avatar">
-                <span class="avatar-text">{{ getUserInitials() }}</span>
+          class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 z-50"
+          [class.hidden]="!showUserMenu">
+          <div class="p-4 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+              <div class="h-10 w-10 rounded-full bg-green-600 flex items-center justify-center">
+                <span class="text-sm font-medium text-white">{{ getUserInitials() }}</span>
               </div>
-              <div class="profile-info">
-                <p class="profile-name">{{ getUserDisplayName() }}</p>
-                <p class="profile-email">{{ user?.email }}</p>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-gray-900">{{ getUserDisplayName() }}</p>
+                <p class="text-xs text-gray-500 truncate">{{ user?.email }}</p>
               </div>
             </div>
           </div>
-          <div class="dropdown-content">
-            <a href="#" class="dropdown-item">
-              <i class="fas fa-user"></i>
-              <span>Profile</span>
+          <div class="py-1">
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+              <i class="fas fa-user mr-3 text-gray-400"></i>
+              Profile
             </a>
-            <a href="#" class="dropdown-item">
-              <i class="fas fa-cog"></i>
-              <span>Settings</span>
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+              <i class="fas fa-cog mr-3 text-gray-400"></i>
+              Settings
             </a>
-            <a href="#" class="dropdown-item">
-              <i class="fas fa-question-circle"></i>
-              <span>Help & Support</span>
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+              <i class="fas fa-question-circle mr-3 text-gray-400"></i>
+              Help & Support
             </a>
-            <div class="dropdown-divider"></div>
+            <div class="border-t border-gray-100 my-1"></div>
             <button 
-              class="dropdown-item logout-item"
+              class="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
               (click)="onLogout()">
-              <i class="fas fa-sign-out-alt"></i>
-              <span>Sign Out</span>
+              <i class="fas fa-sign-out-alt mr-3 text-gray-400"></i>
+              Sign Out
             </button>
           </div>
         </div>

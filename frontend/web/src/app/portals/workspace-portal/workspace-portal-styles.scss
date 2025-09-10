@@ -1,0 +1,278 @@
+// Workspace Portal Styles
+// Standardized styling for workspace portal components
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== WORKSPACE PORTAL VARIABLES ===== */
+:root {
+  --workspace-primary: #7c3aed;
+  --workspace-primary-dark: #6d28d9;
+  --workspace-primary-light: #a78bfa;
+  --workspace-secondary: #f3f4f6;
+  --workspace-accent: #8b5cf6;
+}
+
+/* ===== BASE STYLES ===== */
+.workspace-button {
+  @apply text-sm font-medium;
+}
+
+.workspace-button-sm {
+  @apply text-xs font-medium;
+}
+
+.workspace-button-lg {
+  @apply text-base font-medium;
+}
+
+.workspace-input {
+  @apply text-sm;
+}
+
+.workspace-select {
+  @apply text-sm;
+}
+
+.workspace-label {
+  @apply text-xs font-semibold;
+}
+
+.workspace-text {
+  @apply text-sm;
+}
+
+.workspace-text-sm {
+  @apply text-xs;
+}
+
+.workspace-text-lg {
+  @apply text-base;
+}
+
+/* ===== BUTTON STYLES ===== */
+.workspace-btn {
+  @apply workspace-button px-4 py-2 rounded-lg border;
+}
+
+.workspace-btn-primary {
+  @apply workspace-btn bg-purple-600 text-white border-purple-600 hover:bg-purple-700 hover:border-purple-700;
+}
+
+.workspace-btn-secondary {
+  @apply workspace-btn bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200 hover:border-gray-400;
+}
+
+.workspace-btn-success {
+  @apply workspace-btn bg-green-600 text-white border-green-600 hover:bg-green-700 hover:border-green-700;
+}
+
+.workspace-btn-danger {
+  @apply workspace-btn bg-red-600 text-white border-red-600 hover:bg-red-700 hover:border-red-700;
+}
+
+.workspace-btn-warning {
+  @apply workspace-btn bg-yellow-600 text-white border-yellow-600 hover:bg-yellow-700 hover:border-yellow-700;
+}
+
+.workspace-btn-sm {
+  @apply workspace-button-sm px-3 py-1.5 rounded-md;
+}
+
+.workspace-btn-lg {
+  @apply workspace-button-lg px-6 py-3 rounded-lg;
+}
+
+/* ===== INPUT STYLES ===== */
+.workspace-input-field {
+  @apply workspace-input w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent;
+}
+
+.workspace-select-field {
+  @apply workspace-select w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent;
+}
+
+.workspace-search-input {
+  @apply workspace-input pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent;
+}
+
+.search-input {
+  @apply pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm;
+}
+
+/* ===== CARD STYLES ===== */
+.workspace-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.workspace-card-header {
+  @apply p-6 border-b border-gray-200;
+}
+
+.workspace-card-body {
+  @apply p-6;
+}
+
+.workspace-card-footer {
+  @apply p-6 border-t border-gray-200;
+}
+
+/* ===== GRID STYLES ===== */
+.workspace-grid-1 {
+  @apply grid grid-cols-1 gap-6;
+}
+
+.workspace-grid-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.workspace-grid-3 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.workspace-grid-4 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+/* ===== BADGE STYLES ===== */
+.workspace-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.workspace-badge-primary {
+  @apply workspace-badge bg-purple-100 text-purple-800;
+}
+
+.workspace-badge-secondary {
+  @apply workspace-badge bg-gray-100 text-gray-800;
+}
+
+.workspace-badge-success {
+  @apply workspace-badge bg-green-100 text-green-800;
+}
+
+.workspace-badge-danger {
+  @apply workspace-badge bg-red-100 text-red-800;
+}
+
+.workspace-badge-warning {
+  @apply workspace-badge bg-yellow-100 text-yellow-800;
+}
+
+/* ===== FORM STYLES ===== */
+.workspace-form-group {
+  @apply space-y-2;
+}
+
+.workspace-form-label {
+  @apply workspace-label text-gray-700;
+}
+
+.workspace-form-input {
+  @apply workspace-input-field;
+}
+
+.workspace-form-select {
+  @apply workspace-select-field;
+}
+
+.workspace-form-textarea {
+  @apply workspace-input w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none;
+}
+
+/* ===== PAGE STYLES ===== */
+.workspace-page {
+  @apply min-h-screen bg-gray-50;
+}
+
+.workspace-page-header {
+  @apply mb-8;
+}
+
+.workspace-page-title {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.workspace-page-subtitle {
+  @apply text-sm text-gray-600;
+}
+
+/* ===== ACTION BAR STYLES ===== */
+.workspace-action-bar {
+  @apply bg-white border-b border-gray-200 px-6 py-4;
+}
+
+.workspace-action-bar-content {
+  @apply flex items-center justify-between;
+}
+
+.workspace-action-bar-left {
+  @apply flex items-center space-x-4;
+}
+
+.workspace-action-bar-right {
+  @apply flex items-center space-x-4;
+}
+
+/* ===== TABLE STYLES ===== */
+.workspace-table {
+  @apply min-w-full divide-y divide-gray-200;
+}
+
+.workspace-table-header {
+  @apply bg-gray-50;
+}
+
+.workspace-table-header-cell {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-500;
+}
+
+.workspace-table-body {
+  @apply bg-white divide-y divide-gray-200;
+}
+
+.workspace-table-row {
+  @apply hover:bg-gray-50;
+}
+
+.workspace-table-cell {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+}
+
+.workspace-table-cell-secondary {
+  @apply px-6 py-4 text-sm text-gray-500;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 768px) {
+  .workspace-grid-2 {
+    @apply grid-cols-1;
+  }
+  
+  .workspace-grid-3 {
+    @apply grid-cols-1;
+  }
+  
+  .workspace-grid-4 {
+    @apply grid-cols-1;
+  }
+  
+  .workspace-action-bar {
+    @apply px-4;
+  }
+  
+  .workspace-action-bar-content {
+    @apply flex-col space-y-4;
+  }
+  
+  .workspace-action-bar-left,
+  .workspace-action-bar-right {
+    @apply w-full justify-center;
+  }
+  
+  .workspace-select-field,
+  .workspace-input-field {
+    @apply w-full;
+  }
+}

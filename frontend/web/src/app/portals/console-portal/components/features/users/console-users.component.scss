@@ -1,0 +1,18 @@
+/* Console Users Styles */
+.console-users {
+  .user-table-row {
+    transition: background-color 0.2s ease-in-out;
+    
+    &:hover {
+      @apply bg-gray-50;
+    }
+  }
+
+  .action-button {
+    transition: color 0.2s ease-in-out;
+    
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}

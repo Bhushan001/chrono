@@ -113,6 +113,15 @@ export class AuthService {
   }
 
   /**
+   * Set current user (for development/testing)
+   */
+  setCurrentUser(user: User): void {
+    localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+    this.currentUserSubject.next(user);
+    this.isAuthenticatedSubject.next(true);
+  }
+
+  /**
    * Get current user role
    */
   getCurrentUserRole(): UserRole | null {

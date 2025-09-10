@@ -1,66 +1,40 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { SharedModule } from '../../shared/shared.module';
 import { ConsolePortalRoutingModule } from './console-portal-routing.module';
 
-// Layout components
+// Layout components (standalone)
 import { ConsoleLayoutComponent } from './components/layout/console-layout.component';
 import { ConsoleSidebarComponent } from './components/layout/console-sidebar.component';
 import { ConsoleNavbarComponent } from './components/layout/console-navbar.component';
 
-// Placeholder components - will be replaced with actual components in Phase 4C
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-console-dashboard',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Console Dashboard</h1><p class="text-gray-600 mt-2">Tenant administration dashboard - Coming Soon</p></div>',
-  standalone: false
-})
-class ConsoleDashboardComponent {}
-
-@Component({
-  selector: 'app-console-users',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">User Management</h1><p class="text-gray-600 mt-2">Manage users within your tenant - Coming Soon</p></div>',
-  standalone: false
-})
-class ConsoleUsersComponent {}
-
-@Component({
-  selector: 'app-console-mapping',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Mapping Configuration</h1><p class="text-gray-600 mt-2">Configure data mapping for your tenant - Coming Soon</p></div>',
-  standalone: false
-})
-class ConsoleMappingComponent {}
-
-@Component({
-  selector: 'app-console-workflows',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Workflow Settings</h1><p class="text-gray-600 mt-2">Configure workflows for your tenant - Coming Soon</p></div>',
-  standalone: false
-})
-class ConsoleWorkflowsComponent {}
-
-@Component({
-  selector: 'app-console-settings',
-  template: '<div class="p-6"><h1 class="text-2xl font-bold text-gray-900">Tenant Settings</h1><p class="text-gray-600 mt-2">Configure tenant-specific settings - Coming Soon</p></div>',
-  standalone: false
-})
-class ConsoleSettingsComponent {}
+// Feature components (standalone)
+import { ConsoleDashboardComponent } from './components/features/dashboard/console-dashboard.component';
+import { ConsoleUsersComponent } from './components/features/users/console-users.component';
+import { ConsoleMappingComponent } from './components/features/mapping/console-mapping.component';
+import { ConsoleWorkflowsComponent } from './components/features/workflows/console-workflows.component';
+import { ConsoleSettingsComponent } from './components/features/settings/console-settings.component';
 
 @NgModule({
   declarations: [
+    // No declarations needed for standalone components
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SharedModule,
+    ConsolePortalRoutingModule,
+    // Import standalone layout components
     ConsoleLayoutComponent,
     ConsoleSidebarComponent,
     ConsoleNavbarComponent,
+    // Import standalone feature components
     ConsoleDashboardComponent,
     ConsoleUsersComponent,
     ConsoleMappingComponent,
     ConsoleWorkflowsComponent,
     ConsoleSettingsComponent
-  ],
-  imports: [
-    CommonModule,
-    SharedModule,
-    ConsolePortalRoutingModule
   ]
 })
 export class ConsolePortalModule { }
